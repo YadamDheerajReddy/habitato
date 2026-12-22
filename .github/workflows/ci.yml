@@ -49,7 +49,7 @@ jobs:
         run: |
           supabase gen types typescript --local --schema public > /tmp/types.ts
           # Only the tables, functions and lists. The two generators format the rest differently.
-          trim() { sed -n '/^  public: {/,/^}/p' "$1" | sed '/ComputedFields: never/d; s/Record<PropertyKey, never>/never/; /^$/d'; }
+          trim() { sed -n '/^  public: {/,/^}/p' "$1" | sed '/ComputedFields: never/d; s/Record<PropertyKey, never>/never/; s/NonNullable<Json>/Json/; /^$/d'; }
           test "$(trim /tmp/types.ts | wc -l)" -gt 500
           diff <(trim src/lib/supabase/database.types.ts) <(trim /tmp/types.ts)
 

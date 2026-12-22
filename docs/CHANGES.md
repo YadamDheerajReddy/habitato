@@ -33,4 +33,11 @@ The PDFs stay as written. Anything the build does differently is recorded here.
 
 ### Security advisor
 
-Filled in from the last run on `habitato-dev`.
+Run on `habitato-dev`, 23 December 2026. No errors. The warnings that remain, and why:
+
+| Warning | Count | Why it stays |
+| --- | --- | --- |
+| Signed-in users can run a `SECURITY DEFINER` function | 34 | This is the design in document 04: every write goes through a function that checks permission itself. The exact list is fixed by `070_surface.test.sql`, so a new one cannot slip in. |
+| Signed-out visitors can run `guest_pass_view` | 1 | A guest has no account. It needs a 256-bit token and never returns the flat or the host. |
+| Leaked password protection is off | 1 | Supabase offers it on paid plans only, and this project uses no paid plan. |
+| Row security on, no policy (information only) | 7 | Tables in `private`. No policy means nobody can read them, which is the intention. |

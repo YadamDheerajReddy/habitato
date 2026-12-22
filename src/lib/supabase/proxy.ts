@@ -1,6 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { publicEnv } from "@/lib/env/public";
+import type { Database } from "@/lib/supabase/database.types";
 
 /** Refreshes the session cookie and passes extra request headers on to the page. */
 export async function updateSession(request: NextRequest, extra: Record<string, string>) {
@@ -11,7 +12,7 @@ export async function updateSession(request: NextRequest, extra: Record<string, 
   };
   let response = next();
 
-  const supabase = createServerClient(
+  const supabase = createServerClient<Database>(
     publicEnv.NEXT_PUBLIC_SUPABASE_URL,
     publicEnv.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
     {

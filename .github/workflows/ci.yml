@@ -45,6 +45,11 @@ jobs:
       # Builds an empty database, loads the sample data, then runs all 29 tests.
       - run: npm run test:db
       - run: supabase db lint --schema public --level error --fail-on error
+      - name: The TypeScript types match the database
+        run: |
+          supabase gen types typescript --local --schema public > /tmp/types.ts
+          trim() { sed '/__InternalSupabase: {/,/^  }/d; /Allows to automatically instantiate/d; /instead of createClient/d' "$1"; }
+          diff <(trim src/lib/supabase/database.types.ts) <(trim /tmp/types.ts)
 
   browser:
     name: Browser and accessibility tests

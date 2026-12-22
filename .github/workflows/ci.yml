@@ -48,7 +48,9 @@ jobs:
       - name: The TypeScript types match the database
         run: |
           supabase gen types typescript --local --schema public > /tmp/types.ts
-          trim() { sed '/__InternalSupabase: {/,/^  }/d; /Allows to automatically instantiate/d; /instead of createClient/d' "$1"; }
+          # Only the tables, functions and lists. The two generators format the rest differently.
+          trim() { sed -n '/^  public: {/,/^}/p' "$1" | sed '/ComputedFields: never/d; s/Record<PropertyKey, never>/never/; /^$/d'; }
+          test "$(trim /tmp/types.ts | wc -l)" -gt 500
           diff <(trim src/lib/supabase/database.types.ts) <(trim /tmp/types.ts)
 
   browser:

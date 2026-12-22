@@ -30,6 +30,7 @@ jobs:
       - run: npm run typecheck
       - run: npm run lint
       - run: npm run test
+      - run: npm run test:db:quick
 
   database:
     name: Database tests
@@ -38,8 +39,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: supabase/setup-cli@v1
         with: { version: "${{ env.SUPABASE_CLI }}" }
-      - run: supabase db start
-      - run: supabase test db
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      # Builds an empty database, loads the sample data, then runs all 29 tests.
+      - run: npm run test:db
+      - run: supabase db lint --level warning --fail-on warning
 
   browser:
     name: Browser and accessibility tests

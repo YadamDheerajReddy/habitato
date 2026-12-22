@@ -1,0 +1,269 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Dark when chosen, or when the device is dark and nothing was chosen. */
+@custom-variant dark {
+  &:where(.dark, .dark *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not(.light), :root:not(.light) *) {
+      @slot;
+    }
+  }
+}
+
+/* Names and values from document 03, section 3. In that document --muted is the
+   secondary TEXT colour, so shadcn's "muted" background is --subtle here. */
+:root {
+  color-scheme: light;
+  --background: #F4F7F6;
+  --card: #FFFFFF;
+  --foreground: #10262A;
+  --muted: #4A5D62;
+  --border: #D3DEDE;
+  --control: #74888D;
+  --primary: #00535C;
+  --primary-foreground: #FFFFFF;
+  --ring: #08767E;
+  --lit: #FFB21A;
+  --lit-foreground: #10262A;
+  --late: #C02B1D;
+  --late-foreground: #FFFFFF;
+  --ok: #17663A;
+  --subtle: #E6ECEC;
+  --peacock: #00535C;
+  --peacock-active: #08767E;
+  --peacock-foreground: #FFFFFF;
+  --logo-building: #00535C;
+  --status-neutral: #3F5257;
+  --status-neutral-bg: #E6ECEC;
+  --status-info: #1B53A8;
+  --status-info-bg: #DFEAFB;
+  --status-active: #7A4E00;
+  --status-active-bg: #FFF0CC;
+  --status-hold: #5F4A72;
+  --status-hold-bg: #ECE6F0;
+  --status-ok: #17663A;
+  --status-ok-bg: #DDF1E4;
+  --status-late: #A82417;
+  --status-late-bg: #FBE1DE;
+  --radius: 10px;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #0B1C1F;
+  --card: #122A2F;
+  --foreground: #E6F0EF;
+  --muted: #A3BABB;
+  --border: #274349;
+  --control: #5F7F86;
+  --primary: #5CC4CB;
+  --primary-foreground: #06181B;
+  --ring: #5CC4CB;
+  --lit: #FFB21A;
+  --lit-foreground: #10262A;
+  --late: #FF8A7A;
+  --late-foreground: #06181B;
+  --ok: #7FD3A0;
+  --subtle: #1C383E;
+  --peacock: #003E45;
+  --peacock-active: #08666D;
+  --peacock-foreground: #FFFFFF;
+  --logo-building: #FFFFFF;
+  --status-neutral: #C3D3D4;
+  --status-neutral-bg: #24393E;
+  --status-info: #A9C8FA;
+  --status-info-bg: #1A3357;
+  --status-active: #FFD37A;
+  --status-active-bg: #453108;
+  --status-hold: #D6C4E6;
+  --status-hold-bg: #3A2E47;
+  --status-ok: #8FDDAF;
+  --status-ok-bg: #143D27;
+  --status-late: #FFB3A8;
+  --status-late-bg: #551C16;
+}
+
+/* Same values as .dark; tokens.test.ts fails if the two ever differ. */
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    color-scheme: dark;
+    --background: #0B1C1F;
+    --card: #122A2F;
+    --foreground: #E6F0EF;
+    --muted: #A3BABB;
+    --border: #274349;
+    --control: #5F7F86;
+    --primary: #5CC4CB;
+    --primary-foreground: #06181B;
+    --ring: #5CC4CB;
+    --lit: #FFB21A;
+    --lit-foreground: #10262A;
+    --late: #FF8A7A;
+    --late-foreground: #06181B;
+    --ok: #7FD3A0;
+    --subtle: #1C383E;
+    --peacock: #003E45;
+    --peacock-active: #08666D;
+    --peacock-foreground: #FFFFFF;
+    --logo-building: #FFFFFF;
+    --status-neutral: #C3D3D4;
+    --status-neutral-bg: #24393E;
+    --status-info: #A9C8FA;
+    --status-info-bg: #1A3357;
+    --status-active: #FFD37A;
+    --status-active-bg: #453108;
+    --status-hold: #D6C4E6;
+    --status-hold-bg: #3A2E47;
+    --status-ok: #8FDDAF;
+    --status-ok-bg: #143D27;
+    --status-late: #FFB3A8;
+    --status-late-bg: #551C16;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-border: var(--border);
+  --color-control: var(--control);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-ring: var(--ring);
+  --color-lit: var(--lit);
+  --color-lit-foreground: var(--lit-foreground);
+  --color-late: var(--late);
+  --color-late-foreground: var(--late-foreground);
+  --color-ok: var(--ok);
+  --color-subtle: var(--subtle);
+  --color-peacock: var(--peacock);
+  --color-peacock-active: var(--peacock-active);
+  --color-peacock-foreground: var(--peacock-foreground);
+  --color-status-neutral: var(--status-neutral);
+  --color-status-neutral-bg: var(--status-neutral-bg);
+  --color-status-info: var(--status-info);
+  --color-status-info-bg: var(--status-info-bg);
+  --color-status-active: var(--status-active);
+  --color-status-active-bg: var(--status-active-bg);
+  --color-status-hold: var(--status-hold);
+  --color-status-hold-bg: var(--status-hold-bg);
+  --color-status-ok: var(--status-ok);
+  --color-status-ok-bg: var(--status-ok-bg);
+  --color-status-late: var(--status-late);
+  --color-status-late-bg: var(--status-late-bg);
+  --color-muted: var(--subtle);
+  --color-muted-foreground: var(--muted);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--card);
+  --color-popover-foreground: var(--foreground);
+  --color-secondary: var(--subtle);
+  --color-secondary-foreground: var(--foreground);
+  --color-accent: var(--subtle);
+  --color-accent-foreground: var(--foreground);
+  --color-destructive: var(--late);
+  --color-input: var(--control);
+
+  --radius-sm: 6px;
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius);
+
+  --font-sans: var(--font-hanken), var(--font-devanagari), var(--font-telugu), system-ui, sans-serif;
+  --font-heading: var(--font-bricolage), var(--font-devanagari), var(--font-telugu), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --text-xs: 0.8125rem; /* 13 px: nothing may be smaller */
+  --text-xs--line-height: 1.4;
+
+  /* Tablet from 768 px, laptop above 1100 px (document 03, section 5).
+     Keep this in rem: Tailwind misorders breakpoints when units are mixed. */
+  --breakpoint-lg: 68.8125rem;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  :lang(hi),
+  :lang(te) {
+    line-height: 1.65;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+    text-wrap: balance;
+  }
+}
+
+@utility type-display {
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 1.9rem + 2.6vw, 4rem);
+  font-weight: 750;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+@utility type-title {
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+@utility type-section {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+@utility type-code {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+/* The logo's one moment of motion: buildings rise, then the tick draws itself. */
+@keyframes logo-rise {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes logo-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+.logo-animate .logo-building {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: logo-rise 240ms ease-out both;
+}
+.logo-animate .logo-tick {
+  stroke-dasharray: 1;
+  animation: logo-draw 320ms ease-out 240ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

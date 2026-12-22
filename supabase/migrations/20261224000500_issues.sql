@@ -326,10 +326,10 @@ end $$;
 create function public.disclosed_name(p_disclosure uuid) returns text
 language plpgsql stable security definer set search_path = ''
 as $$
-declare d public.identity_disclosures;
+declare d public.identity_disclosures; me uuid := private.me();
 begin
   select * into d from public.identity_disclosures
-  where id = p_disclosure and decision = 'approved' and private.me() in (requested_by, decided_by) and private.can_view(issue_id);
+  where id = p_disclosure and decision = 'approved' and me in (requested_by, decided_by) and private.can_view(issue_id);
   if not found then raise exception 'NOT_FOUND'; end if;
   return (select full_name from public.profiles where id = private.reporter_of(d.issue_id));
 end $$;

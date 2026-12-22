@@ -13,10 +13,10 @@ end $$;
 create function private.my_membership(p_community uuid) returns public.memberships
 language plpgsql stable security definer set search_path = ''
 as $$
-declare m public.memberships;
+declare m public.memberships; me uuid := private.me();
 begin
   select * into m from public.memberships
-  where community_id = p_community and user_id = private.me() and status = 'active';
+  where community_id = p_community and user_id = me and status = 'active';
   if not found then raise exception 'NOT_FOUND'; end if;
   return m;
 end $$;

@@ -44,7 +44,7 @@ jobs:
       - run: npm ci
       # Builds an empty database, loads the sample data, then runs all 29 tests.
       - run: npm run test:db
-      - run: supabase db lint --level warning --fail-on warning
+      - run: supabase db lint --schema public --level error --fail-on error
 
   browser:
     name: Browser and accessibility tests

@@ -38,6 +38,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # Linux lends these ports to downloads, and then the database cannot start.
+      - run: sudo sysctl -w net.ipv4.ip_local_reserved_ports=54320-54329
       - uses: supabase/setup-cli@v1
         with: { version: "${{ env.SUPABASE_CLI }}" }
       - uses: actions/setup-node@v4
@@ -62,6 +64,8 @@ jobs:
       matrix: { screen: [phone, tablet, laptop] }
     steps:
       - uses: actions/checkout@v4
+      # Linux lends these ports to downloads, and then the database cannot start.
+      - run: sudo sysctl -w net.ipv4.ip_local_reserved_ports=54320-54329
       - uses: actions/setup-node@v4
         with: { node-version: 24, cache: npm }
       - uses: supabase/setup-cli@v1

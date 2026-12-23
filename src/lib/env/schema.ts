@@ -23,8 +23,10 @@ export const publicSchema = z.object({
 });
 
 export const serverSchema = publicSchema.extend({
-  // Needed from Phase 3 (photo upload signing). Make it required then.
-  SUPABASE_SECRET_KEY: later(z.string().min(20)),
+  // Signs photo uploads.
+  SUPABASE_SECRET_KEY: required(
+    z.string().min(20).refine((key) => !key.startsWith("sb_publishable_"), { message: "This is the publishable key. Use the secret key" }),
+  ),
   // Always optional: with no key, keyword rules answer instead (PRD, FR-06).
   GEMINI_API_KEY: later(z.string().min(20)),
   GEMINI_MODEL: later(z.string().min(3)),

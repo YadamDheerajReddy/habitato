@@ -20,6 +20,8 @@ export default async function HomePage({ params, searchParams }: PageProps<"/c/[
   }
   const welcome = (await searchParams).welcome === "1";
   const steps = [
+    { href: `/c/${slug}/report`, title: t("report.title"), body: t("home.reportBody"), show: true },
+    { href: `/c/${slug}/issues`, title: t("nav.issues"), body: t("home.issuesBody"), show: true },
     { href: `/c/${slug}/settings/people`, title: t("home.people"), body: t("home.peopleBody"), show: manages },
     { href: `/c/${slug}/settings/stickers`, title: t("home.stickers"), body: t("home.stickersBody"), show: place.role === "admin" },
     { href: `/c/${slug}/settings`, title: t("home.settings"), body: t("home.settingsBody"), show: place.role === "admin" },

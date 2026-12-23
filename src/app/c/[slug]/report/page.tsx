@@ -1,28 +1,24 @@
 import type { Metadata } from "next";
 import { z } from "zod";
-import { Message } from "@/components/states/message";
-import { MapPin } from "lucide-react";
-import { getPlaces } from "@/features/community/queries";
+import { getCategories, getPlaces } from "@/features/community/queries";
+import { ReportForm } from "@/features/issues/components/report-form";
+import { getCommunity, getHome } from "@/features/issues/queries";
 import { t } from "@/lib/i18n";
 import { requireMember } from "@/lib/session";
 
-export const metadata: Metadata = { title: t("nav.report") };
+export const metadata: Metadata = { title: t("report.title") };
 
-/** The form itself is Phase 3. Until then this shows that a sticker opened the right place. */
 export default async function ReportPage({ params, searchParams }: PageProps<"/c/[slug]/report">) {
-  const member = await requireMember((await params).slug);
-  const wanted = z.uuid().safeParse((await searchParams).place);
-  const place = wanted.success ? (await getPlaces(member.community_id)).find((item) => item.id === wanted.data) : undefined;
+  const { slug } = await params;
+  const member = await requireMember(slug);
+  const wanted = z.uuid().safeParse((await searchParams).place).data;
+  const [community, places, categories, home] = await Promise.all([
+    getCommunity(member.community_id), getPlaces(member.community_id), getCategories(member.community_id), getHome(member.member_id),
+  ]);
   return (
-    <>
-      <Message heading="h1" title={t("nav.report")} body={t("states.notBuilt")} className="mx-0 pb-6"
-        action={place && (
-          <p className="flex items-center gap-2 rounded-md border bg-card px-4 py-3 font-semibold text-foreground">
-            <MapPin aria-hidden="true" className="size-5 text-ring" />
-            <span>{t("report.at", { place: place.label })}</span>
-          </p>
-        )}
-      />
-    </>
+    <ReportForm key={wanted} community={member.community_id} member={member.member_id} slug={slug} home={home} contacts={community.contacts}
+      scanned={places.find((place) => place.id === wanted)?.id ?? null}
+      places={places.map(({ id, name, kind, label, blockId, floor }) => ({ id, name, kind, label, blockId, floor }))}
+      categories={categories.filter((item) => item.is_active).map(({ id, key, name, icon, default_priority, is_sensitive }) => ({ id, key, name, icon, default_priority, is_sensitive }))} />
   );
 }

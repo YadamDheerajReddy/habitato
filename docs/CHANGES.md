@@ -60,3 +60,17 @@ Run on `habitato-dev`, 23 December 2026. No errors. The warnings that remain, an
 | 05, section 2 | Menu items of later phases open a page that says so. | A dead link would look broken. |
 
 Security advisor after this phase: no errors. The first row above is now 39, for the five functions listed here. Nothing else changed.
+
+## Phase 3
+
+| Document | Change | Why |
+| --- | --- | --- |
+| 04, section 3 | Photos may be JPEG as well as WebP, in the table and in storage. | iPhones cannot make WebP. Both are redrawn on the phone first, so the location is gone either way. |
+| 04, section 6 | Added `start_upload(issue, kind, extension)`. It checks the person, allows 40 an hour, and picks the two addresses that the server then signs. | The secret key never decides who may upload, and never signs an address the browser chose. |
+| 04, section 6 | `add_attachment` called twice with the same photo answers with the first copy. | The answer can be lost on the way, like a report's. |
+| 04, section 6 | Added `list_issues`, which runs as the person asking, so row security still picks the rows. Sensitive reports are never in it. | One list serves the feed, My issues and Me too, with pages by `(created_at, id)`. |
+| 03, Report | One text box. The first sentence becomes the title and the rest the description. | The sketch has one box. AI titles come in Phase 7. |
+| 03, Report | Suggestions are chosen already, and say so. Tapping another chip replaces them for good. | It saves two taps, and still never overwrites a choice. |
+| 03, Report | Five photos for each report. | The database allows ten on one issue, which leaves room for the people who fix it. |
+| 05, section 1 | The issue page answers "does not exist" for a sensitive report, even to a handler. | It opens in the Safe Desk, in Phase 8. |
+| 02, section 7 | `SUPABASE_SECRET_KEY` is now required. The app does not build without it. | Photo uploads are signed with it. |

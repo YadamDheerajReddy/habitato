@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { LiveRefresh } from "@/components/live-refresh";
 import { Button } from "@/components/ui/button";
-import { signOut } from "@/features/auth/actions";
+import { SignOutButton } from "@/features/auth/sign-out-button";
 import { t, type MessageKey } from "@/lib/i18n";
 import { startPath } from "@/lib/paths";
 import { myPlaces, requireUser } from "@/lib/session";
@@ -41,7 +41,7 @@ export default async function AccessPage({ params }: PageProps<"/access/[slug]">
           <Link href={startPath(item.slug, item.role)}>{t("access.open", { community: item.name })}</Link>
         </Button>
       ))}
-      <form action={signOut}><Button type="submit" variant="ghost">{t("me.signOut")}</Button></form>
+      <SignOutButton variant="ghost" />
     </div>
   );
 }

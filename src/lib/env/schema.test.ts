@@ -5,10 +5,11 @@ const good = {
   NEXT_PUBLIC_SUPABASE_URL: "https://example.supabase.co",
   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "sb_publishable_example_only_000",
   NEXT_PUBLIC_APP_URL: "http://localhost:3000",
+  SUPABASE_SECRET_KEY: "example-secret-for-tests-only",
 };
 
 describe("settings", () => {
-  it("accepts the three needed now, and treats blank later ones as not set", () => {
+  it("accepts the four needed now, and treats blank later ones as not set", () => {
     const settings = parseSettings(serverSchema, { ...good, GEMINI_API_KEY: "" });
     expect(settings.GEMINI_API_KEY).toBeUndefined();
     expect(settings.DEMO_MODE).toBe("false");

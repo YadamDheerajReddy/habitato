@@ -5,7 +5,7 @@ import { BackLink } from "@/components/back-link";
 import { ThemeSwitch } from "@/components/theme-switch";
 import { Button } from "@/components/ui/button";
 import { Toaster } from "@/components/ui/sonner";
-import { signOut } from "@/features/auth/actions";
+import { SignOutButton } from "@/features/auth/sign-out-button";
 import { photoLinks } from "@/features/community/queries";
 import { ProfileForm } from "@/features/me/profile-form";
 import { t } from "@/lib/i18n";
@@ -57,7 +57,7 @@ export default async function MePage() {
         <h2 className="type-section">{t("theme.label")}</h2>
         <ThemeSwitch initial={readTheme(store.get(THEME_COOKIE)?.value)} />
       </section>
-      <form action={signOut}><Button type="submit" variant="outline">{t("me.signOut")}</Button></form>
+      <SignOutButton variant="outline" />
       <Toaster position="top-center" />
     </main>
   );

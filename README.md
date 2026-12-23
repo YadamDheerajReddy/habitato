@@ -3,7 +3,7 @@
 A complaint platform for gated communities and hostels. Every issue has a public deadline, a named owner,
 a history that cannot be quietly edited, and an ending that the person who reported it gets to confirm.
 
-**Status:** Phase 2 of 12. A community can be set up, filled with people and kept up to date. Reporting comes next.
+**Status:** Phase 3 of 12. A community can be set up, people can report problems with photos, and others can find them. Tools for fixing them come next.
 
 The full specification is in [docs/](docs/). Build rules are in [AGENTS.md](AGENTS.md).
 

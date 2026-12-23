@@ -10,23 +10,15 @@ import { changePhoto, changeProfile } from "@/features/community/actions";
 import { useSave } from "@/features/community/components/use-save";
 import { LOCALES } from "@/lib/domain";
 import { t } from "@/lib/i18n";
+import { extensionOf, redraw } from "@/lib/photo";
 import { createClient } from "@/lib/supabase/browser";
 
-const SIZE = 256;
-
-/** Crops to a square and redraws it small. Redrawing also drops hidden details such as where it was taken. */
+/** Crops to a square and redraws it small. */
 async function shrink(file: File): Promise<Blob> {
   const image = await createImageBitmap(file, { imageOrientation: "from-image" });
   const side = Math.min(image.width, image.height);
-  const canvas = document.createElement("canvas");
-  canvas.width = canvas.height = SIZE;
-  canvas.getContext("2d")!.drawImage(image, (image.width - side) / 2, (image.height - side) / 2, side, side, 0, 0, SIZE, SIZE);
+  const { blob } = await redraw(image, { x: (image.width - side) / 2, y: (image.height - side) / 2, w: side, h: side }, 256, 200_000);
   image.close();
-  const make = (type: string) => new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, type, 0.85));
-  // iPhones cannot write WebP and answer with a PNG instead.
-  const webp = await make("image/webp");
-  const blob = webp?.type === "image/webp" ? webp : await make("image/jpeg");
-  if (!blob) throw new Error("no image");
   return blob;
 }
 
@@ -45,7 +37,7 @@ export function ProfileForm({ userId, name: savedName, locale: savedLocale, phot
       } catch {
         return { ok: false, code: "BAD_PHOTO" };
       }
-      const path = `${userId}/${crypto.randomUUID()}.${blob.type === "image/webp" ? "webp" : "jpg"}`;
+      const path = `${userId}/${crypto.randomUUID()}.${extensionOf(blob)}`;
       const { error } = await createClient().storage.from("avatars").upload(path, blob, { contentType: blob.type });
       return error ? { ok: false, code: "FAILED" } : changePhoto({ path });
     });

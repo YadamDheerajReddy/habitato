@@ -14,10 +14,10 @@ select is(pg_temp.callable('anon', 'private'), '{}', 'and nothing private');
 select is(pg_temp.callable('authenticated', 'public'), array['add_attachment', 'add_blocks', 'add_comment', 'admit_guest', 'assign_issue', 'cancel_guest_pass',
   'check_guest_pass', 'community_metrics', 'community_pulse', 'create_community', 'create_guest_pass', 'create_invite', 'create_issue',
   'decide_disclosure', 'decide_request', 'demo_fast_forward', 'disclosed_name', 'end_membership', 'find_similar', 'get_my_pass', 'guest_pass_view',
-  'import_invites', 'ledger_payloads', 'merge_issue', 'my_places', 'ping', 'post_announcement', 'preview_invite', 'rate_issue', 'redeem_invite', 'refuse_guest',
-  'remove_place', 'request_disclosure', 'revoke_invite', 'set_priority', 'set_up_community', 'toggle_support', 'transition_issue', 'update_member', 'verify_issue_ledger'], 'signed in, exactly these');
+  'import_invites', 'ledger_payloads', 'list_issues', 'merge_issue', 'my_places', 'ping', 'post_announcement', 'preview_invite', 'rate_issue', 'redeem_invite', 'refuse_guest',
+  'remove_place', 'request_disclosure', 'revoke_invite', 'set_priority', 'set_up_community', 'start_upload', 'toggle_support', 'transition_issue', 'update_member', 'verify_issue_ledger'], 'signed in, exactly these');
 select is(pg_temp.callable('service_role', 'public'), array['worker_claim_jobs', 'worker_finish_job'], 'the worker gets its two');
-select is(pg_temp.callable('authenticated', 'private'), array['can_view', 'clock', 'has_role', 'is_open', 'may_read_internal', 'my_communities', 'photo_issue', 'photo_owner', 'shares_community'], 'row security uses only these helpers');
+select is(pg_temp.callable('authenticated', 'private'), array['can_view', 'clock', 'has_role', 'is_open', 'may_read_internal', 'my_communities', 'photo_issue', 'photo_owner', 'place_label', 'shares_community'], 'row security uses only these helpers');
 select is((select array_agg(p.oid::regprocedure::text) from pg_proc p where p.pronamespace in ('public'::regnamespace, 'private'::regnamespace)
   and not exists (select 1 from pg_depend d where d.objid = p.oid and d.deptype = 'e')
   and not coalesce(p.proconfig @> array['search_path=""'], false)), null, 'every function fixes its search path');

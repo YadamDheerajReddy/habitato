@@ -1398,6 +1398,32 @@ export type Database = {
           seq: number
         }[]
       }
+      list_issues: {
+        Args: {
+          p_before?: string
+          p_before_id?: string
+          p_block?: string
+          p_category?: string
+          p_community: string
+          p_limit?: number
+          p_search?: string
+          p_state?: string
+          p_whose?: string
+        }
+        Returns: {
+          category_id: string
+          created_at: string
+          id: string
+          late: boolean
+          number: number
+          place: string
+          resolve_due_at: string
+          status: Database["public"]["Enums"]["issue_status"]
+          supporter_count: number
+          title: string
+          visibility: Database["public"]["Enums"]["issue_visibility"]
+        }[]
+      }
       merge_issue: { Args: { p_into: string; p_issue: string }; Returns: Json }
       my_places: {
         Args: never
@@ -1465,6 +1491,14 @@ export type Database = {
           p_prefix: string
           p_slug: string
           p_type: Database["public"]["Enums"]["community_type"]
+        }
+        Returns: Json
+      }
+      start_upload: {
+        Args: {
+          p_extension: string
+          p_issue: string
+          p_kind: Database["public"]["Enums"]["attachment_kind"]
         }
         Returns: Json
       }

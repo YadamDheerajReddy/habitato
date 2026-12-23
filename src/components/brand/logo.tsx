@@ -3,8 +3,8 @@ import { cn } from "cn";
 type LogoProps = {
   /** "mark" is the icon alone; "full" adds the name. */
   variant?: "full" | "mark";
-  /** "peacock" turns the buildings white, for use on a Peacock surface. */
-  on?: "surface" | "peacock";
+  /** "peacock" turns the buildings white. "sheet" is for printed things, white in both themes. */
+  on?: "surface" | "peacock" | "sheet";
   /** Plays the logo's one moment of motion. First load of the landing page only. */
   animate?: boolean;
   className?: string;
@@ -12,8 +12,8 @@ type LogoProps = {
 
 /** Paths come from docs/brand/habitato-mark.svg. Set the size with text-* on className. */
 export function Logo({ variant = "full", on = "surface", animate = false, className }: LogoProps) {
-  const building = on === "peacock" ? "var(--peacock-foreground)" : "var(--logo-building)";
-  const gap = on === "peacock" ? "var(--peacock)" : "var(--background)";
+  const building = on === "peacock" ? "var(--peacock-foreground)" : on === "sheet" ? "var(--peacock)" : "var(--logo-building)";
+  const gap = on === "peacock" ? "var(--peacock)" : on === "sheet" ? "var(--sheet)" : "var(--background)";
   const tick = "M27 51 43 66 69 37";
   return (
     <span
@@ -21,7 +21,7 @@ export function Logo({ variant = "full", on = "surface", animate = false, classN
       aria-label="Habitato"
       className={cn(
         "inline-flex items-center gap-[0.3em] text-2xl leading-none",
-        on === "peacock" ? "text-peacock-foreground" : "text-[var(--logo-building)]",
+        on === "peacock" ? "text-peacock-foreground" : on === "sheet" ? "text-peacock" : "text-[var(--logo-building)]",
         animate && "logo-animate",
         className,
       )}

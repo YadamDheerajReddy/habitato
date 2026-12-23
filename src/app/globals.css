@@ -49,6 +49,9 @@
   --status-late: #A82417;
   --status-late-bg: #FBE1DE;
   --radius: 10px;
+  /* Things that are printed or scanned look the same in both themes. */
+  --sheet: #FFFFFF;
+  --sheet-ink: #10262A;
 }
 
 .dark {
@@ -84,6 +87,8 @@
   --status-ok-bg: #143D27;
   --status-late: #FFB3A8;
   --status-late-bg: #551C16;
+  --sheet: #FFFFFF;
+  --sheet-ink: #10262A;
 }
 
 /* Same values as .dark; tokens.test.ts fails if the two ever differ. */
@@ -121,6 +126,8 @@
     --status-ok-bg: #143D27;
     --status-late: #FFB3A8;
     --status-late-bg: #551C16;
+    --sheet: #FFFFFF;
+    --sheet-ink: #10262A;
   }
 }
 
@@ -154,6 +161,8 @@
   --color-status-ok-bg: var(--status-ok-bg);
   --color-status-late: var(--status-late);
   --color-status-late-bg: var(--status-late-bg);
+  --color-sheet: var(--sheet);
+  --color-sheet-ink: var(--sheet-ink);
   --color-muted: var(--subtle);
   --color-muted-foreground: var(--muted);
   --color-card-foreground: var(--foreground);
@@ -266,4 +275,10 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Stickers, posters and slips fill the page themselves. */
+@page {
+  size: A4;
+  margin: 0;
 }

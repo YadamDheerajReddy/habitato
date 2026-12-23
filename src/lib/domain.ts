@@ -15,3 +15,10 @@ export type IssueStatus = Enums<"issue_status">;
 /** Guards exist only in gated communities. */
 export const rolesFor = (type: CommunityType): MemberRole[] =>
   MEMBER_ROLES.filter((role) => type === "gated_community" || role !== "guard");
+
+export type MemberStatus = Enums<"member_status">;
+export type ResidencyType = Enums<"residency_type">;
+export type Priority = Enums<"issue_priority">;
+/** Most urgent first. */
+export const PRIORITIES: Priority[] = ["critical", "high", "medium", "low"];
+export const LOCALES = ["en", "hi", "te"] as const;

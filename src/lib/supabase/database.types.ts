@@ -1290,6 +1290,10 @@ export type Database = {
         }
         Returns: Json
       }
+      add_blocks: {
+        Args: { p_blocks: Json; p_community: string }
+        Returns: Json
+      }
       add_comment: {
         Args: { p_body: string; p_internal?: boolean; p_issue: string }
         Returns: Json
@@ -1395,6 +1399,22 @@ export type Database = {
         }[]
       }
       merge_issue: { Args: { p_into: string; p_issue: string }; Returns: Json }
+      my_places: {
+        Args: never
+        Returns: {
+          community_id: string
+          decline_reason: string
+          handles_sensitive: boolean
+          lives_here: boolean
+          member_id: string
+          name: string
+          place: string
+          role: Database["public"]["Enums"]["member_role"]
+          slug: string
+          status: Database["public"]["Enums"]["member_status"]
+          type: Database["public"]["Enums"]["community_type"]
+        }[]
+      }
       ping: { Args: Record<PropertyKey, never>; Returns: boolean }
       post_announcement: {
         Args: {
@@ -1407,6 +1427,7 @@ export type Database = {
         }
         Returns: Json
       }
+      preview_invite: { Args: { p_code: string }; Returns: Json }
       rate_issue: {
         Args: { p_feedback?: string; p_issue: string; p_rating: number }
         Returns: Json
@@ -1423,6 +1444,7 @@ export type Database = {
         Args: { p_gate: string; p_pass: string; p_reason: string }
         Returns: Json
       }
+      remove_place: { Args: { p_location: string }; Returns: Json }
       request_disclosure: {
         Args: { p_issue: string; p_reason: string }
         Returns: Json
@@ -1433,6 +1455,16 @@ export type Database = {
           p_issue: string
           p_priority: Database["public"]["Enums"]["issue_priority"]
           p_reason: string
+        }
+        Returns: Json
+      }
+      set_up_community: {
+        Args: {
+          p_blocks: Json
+          p_name: string
+          p_prefix: string
+          p_slug: string
+          p_type: Database["public"]["Enums"]["community_type"]
         }
         Returns: Json
       }

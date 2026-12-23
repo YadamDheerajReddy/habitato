@@ -11,7 +11,11 @@ export async function proxy(request: NextRequest) {
     appUrl: publicEnv.NEXT_PUBLIC_APP_URL,
     isDev: process.env.NODE_ENV === "development",
   });
+  const search = new URLSearchParams(request.nextUrl.search);
+  search.delete("_rsc");
   const response = await updateSession(request, {
+    // Where the person was heading, so signing in can bring them back.
+    "x-path": request.nextUrl.pathname + (search.size ? `?${search}` : ""),
     "x-nonce": nonce,
     "Content-Security-Policy": csp,
   });

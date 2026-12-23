@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Logo } from "@/components/brand/logo";
 import { t } from "@/lib/i18n";
 import { NavLink } from "./nav-link";
+import { PlaceSwitch, type OtherPlace } from "./place-switch";
 import { NAV_PATHS, phoneMenu, sideMenu, type NavKey, type Viewer } from "./navigation";
 
 type AppShellProps = {
@@ -11,14 +12,16 @@ type AppShellProps = {
   /** The Me page belongs to the person, not the community. */
   meHref?: string;
   viewer: Viewer;
+  /** The person's other communities. */
+  others?: OtherPlace[];
   children: ReactNode;
 };
 
 /** Bottom bar on phones, icon rail on tablets, 232 px side menu on laptops. */
-export function AppShell({ communityName, base, meHref = "/me", viewer, children }: AppShellProps) {
+export function AppShell({ communityName, base, meHref = "/me", viewer, others = [], children }: AppShellProps) {
   const href = (item: NavKey) => (item === "me" ? meHref : `${base}${NAV_PATHS[item]}`);
   return (
-    <div className="min-h-dvh md:pl-[88px] lg:pl-[232px]">
+    <div className="min-h-dvh md:pl-[88px] lg:pl-[232px] print:pl-0!">
       <a
         href="#main"
         className="sr-only z-50 rounded-md bg-card px-4 py-3 font-semibold focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
@@ -28,7 +31,7 @@ export function AppShell({ communityName, base, meHref = "/me", viewer, children
 
       <nav
         aria-label={t("nav.label")}
-        className="fixed inset-y-0 left-0 z-30 hidden w-[88px] flex-col gap-1 overflow-y-auto bg-peacock p-2 md:flex lg:w-[232px] lg:p-4"
+        className="fixed inset-y-0 left-0 z-30 hidden w-[88px] flex-col gap-1 overflow-y-auto bg-peacock p-2 md:flex lg:w-[232px] lg:p-4 print:hidden!"
       >
         <span className="flex h-14 items-center justify-center lg:hidden">
           <Logo variant="mark" on="peacock" />
@@ -44,24 +47,24 @@ export function AppShell({ communityName, base, meHref = "/me", viewer, children
         ))}
       </nav>
 
-      <header className="sticky top-0 z-20 flex h-14 items-center gap-2 border-b bg-background px-4 md:px-6">
+      <header className="sticky top-0 z-20 flex h-14 items-center gap-2 border-b bg-background px-4 md:px-6 print:hidden">
         <span className="md:hidden">
           <Logo variant="mark" />
         </span>
-        <span className="min-w-0 flex-1 truncate font-semibold">{communityName}</span>
+        <PlaceSwitch name={communityName} others={others} />
         <span className="hidden gap-2 md:flex">
           <NavLink item="inbox" href={href("inbox")} look="header" />
           <NavLink item="me" href={href("me")} look="header" />
         </span>
       </header>
 
-      <main id="main" tabIndex={-1} className="mx-auto max-w-[1200px] px-4 pt-6 pb-28 outline-none md:px-6 md:pb-12">
+      <main id="main" tabIndex={-1} className="mx-auto max-w-[1200px] px-4 pt-6 pb-28 outline-none md:px-6 md:pb-12 print:max-w-none print:p-0!">
         {children}
       </main>
 
       <nav
         aria-label={t("nav.label")}
-        className="fixed inset-x-0 bottom-0 z-30 flex items-center border-t bg-card px-2 pb-[env(safe-area-inset-bottom)] md:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 flex items-center border-t bg-card px-2 pb-[env(safe-area-inset-bottom)] md:hidden print:hidden"
       >
         {phoneMenu(viewer).map((item) => (
           <NavLink key={item} item={item} href={href(item)} look={item === "report" ? "bottomReport" : "bottom"} />

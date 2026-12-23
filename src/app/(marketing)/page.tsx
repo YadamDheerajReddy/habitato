@@ -11,9 +11,10 @@ export default function LandingPage() {
       <h1 className="type-display max-w-[14ch]">{t("app.tagline")}</h1>
       <p className="max-w-[56ch] text-lg text-muted-foreground">{t("app.description")}</p>
       <p>{t("app.building")}</p>
-      <Button asChild size="lg">
-        <Link href="/styleguide">{t("app.seeStyleguide")}</Link>
-      </Button>
+      <div className="flex flex-wrap gap-3">
+        <Button asChild size="lg"><Link href="/new">{t("start.new")}</Link></Button>
+        <Button asChild size="lg" variant="outline"><Link href="/start">{t("login.title")}</Link></Button>
+      </div>
     </main>
   );
 }

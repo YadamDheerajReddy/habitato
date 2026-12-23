@@ -3,6 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 const pages = [
   "/",
+  "/login",
   "/styleguide",
   "/styleguide/shell/gated_community/admin",
   "/styleguide/shell/hostel/resident/issues",

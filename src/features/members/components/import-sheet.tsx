@@ -73,8 +73,8 @@ export function ImportSheet({ community, units, today }: Props) {
         <h1 className="type-title">{t("import.title")}</h1>
         {slips.length === 0 && (
           <ol className="grid max-w-prose list-decimal gap-4 pl-5">
-            <li className="grid justify-items-start gap-2">
-              {t("import.step1")}
+            <li>
+              <span className="mb-2 block">{t("import.step1")}</span>
               <Button variant="outline" onClick={() => download("habitato-people.csv", [[...COLUMNS], ["Example Person", units[0]?.block ?? "", units[0]?.name ?? "", hostel ? "student" : "tenant", ""]])}>
                 <Download aria-hidden="true" />{t("import.template")}
               </Button>

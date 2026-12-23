@@ -54,8 +54,11 @@ jobs:
           diff <(trim src/lib/supabase/database.types.ts) <(trim /tmp/types.ts)
 
   browser:
-    name: Browser and accessibility tests
+    name: Browser and accessibility tests (${{ matrix.screen }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: { screen: [phone, tablet, laptop] }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -73,14 +76,14 @@ jobs:
           echo "SUPABASE_SECRET_KEY=$(sed -n 's/^SECRET_KEY=//p' /tmp/supabase.env)" >> "$GITHUB_ENV"
       - run: npm run build
       - run: npm run check:bundle
-      - run: npm run test:e2e
+      - run: npm run test:e2e -- --project=${{ matrix.screen }}
         env: { E2E_DATABASE: "1" }
       - uses: actions/upload-artifact@v4
         if: failure()
-        with: { name: playwright-traces, path: test-results }
+        with: { name: "playwright-traces-${{ matrix.screen }}", path: test-results }
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: screens, path: screens, retention-days: 14 }
+        with: { name: "screens-${{ matrix.screen }}", path: screens, retention-days: 14 }
 
   lighthouse:
     name: Lighthouse

@@ -41,3 +41,20 @@ Run on `habitato-dev`, 23 December 2026. No errors. The warnings that remain, an
 | Signed-out visitors can run `guest_pass_view` | 1 | A guest has no account. It needs a 256-bit token and never returns the flat or the host. |
 | Leaked password protection is off | 1 | Supabase offers it on paid plans only, and this project uses no paid plan. |
 | Row security on, no policy (information only) | 7 | Tables in `private`. No policy means nobody can read them, which is the intention. |
+
+## Phase 2
+
+| Document | Change | Why |
+| --- | --- | --- |
+| 04, section 6 | Added `preview_invite(code)`, limited to 30 looks an hour. It shows the community, role and flat, and a poster's own flats. | Document 05 asks Join to show these before the person agrees, and nobody outside may read them. |
+| 04, section 6 | Added `my_places()`: a person's own communities, with name and status. | "You no longer have access to Skyline Meadows" needs the name of a community the person can no longer read. |
+| 04, section 6 | Added `set_up_community` and `add_blocks`, which make blocks, floors and flats in one step. `create_community` stays. | A half-made community would be left behind if the second step failed. |
+| 04, section 6 | Added `remove_place`. It removes everything inside, or refuses with `PLACE_IN_USE`. | "A place with issues cannot be deleted", said plainly and all at once. |
+| 04, section 5 | Added a private bucket, `avatars`. People write only in their own folder; those who share a community can see the photo. | The Me page has a photo, and the documents name no place for it. |
+| 04, section 5 | Live updates now include `memberships`, under the same row security. | The waiting page updates itself. |
+| 02, section 5 | Two more codes for screens: `PLACE_IN_USE` and `NAME_TAKEN`. | As above. |
+| 05, section 1 | Added `/start` (join or set up), `/access/[community]` (waiting, refused, paused, left) and `/auth/callback`. | Section 2 draws these steps without an address. |
+| 05, section 3 | The default person for a category is chosen in Settings after the person joins, not on the invitation. | An invitation has no account yet to point at. |
+| 05, section 3 | "Asha will lose access now. Their past reports stay." | We do not know anyone's pronouns. |
+| 05, section 3 | The three-step introduction for staff waits for the Jobs screen in Phase 4. | It explains buttons that do not exist yet. |
+| 05, section 2 | Menu items of later phases open a page that says so. | A dead link would look broken. |

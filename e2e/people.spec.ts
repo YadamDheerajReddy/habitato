@@ -48,6 +48,7 @@ async function setUp(page: Page, kind: "Gated community" | "Hostel", name: strin
 
 /** Accessible, fits the screen, in both themes. Leaves a picture for people to look at. */
 async function look(page: Page, name: string) {
+  await expect(page.locator("h1, [role=dialog] h2").first()).toBeVisible();
   for (const theme of ["light", "dark"] as const) {
     await page.evaluate((value) => { document.documentElement.classList.remove("light", "dark"); document.documentElement.classList.add(value); }, theme);
     const { violations } = await new AxeBuilder({ page }).analyze();
@@ -212,7 +213,7 @@ test("an owner, a tenant and an electrician join; a moved-out tenant is locked o
   await expect(admin.getByText("Leela Tenant will lose access now. Their past reports stay.")).toBeVisible();
   await admin.getByRole("button", { name: "Move out" }).click();
   await expect(admin.getByText("Leela Tenant no longer has access.")).toBeVisible();
-  await tenant.getByRole("link", { name: "Issues" }).filter({ visible: true }).click();
+  await tenant.getByRole("link", { name: "Issues", exact: true }).filter({ visible: true }).click();
   await expect(tenant.getByRole("heading", { name: `You no longer have access to ${name}.` })).toBeVisible();
   await look(tenant, "moved-out");
 

@@ -51,7 +51,7 @@ export function StickerSheet({ slug, community, type, origin, places }: { slug: 
       </div>
       {chosen.length === 0 && <Message title={t("sticker.none")} body={t("sticker.noneBody")} className="mx-0" />}
       {pages.map((page, index) => (
-        <ul key={index} className={`grid gap-3 sm:grid-cols-2 print:grid! print:h-[296mm] print:grid-cols-2 print:grid-rows-4 print:gap-0 print:break-after-page ${index >= SHOWN ? "hidden" : ""}`}>
+        <ul key={index} className={`grid gap-3 sm:grid-cols-2 print:grid! print:h-[296mm] print:grid-cols-2 print:grid-rows-4 print:gap-0 print:not-last:break-after-page ${index >= SHOWN ? "hidden" : ""}`}>
           {page.map((place) => (
             <li key={place.id} className="flex items-center gap-4 rounded-md border border-dashed bg-sheet p-4 text-sheet-ink print:rounded-none print:px-[7mm] print:py-0">
               <Qr value={`${origin}/q/${place.token}`} label={t("sticker.qr", { place: place.label })} className="w-32 shrink-0 print:w-[48mm]" />

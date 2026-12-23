@@ -444,6 +444,7 @@
     "wholeCommunity": "Whole community",
     "noName": "No name",
     "used": "Used {n} times",
+    "usedOnce": "Used once",
     "linkEndsSoon": "Link expires within a day",
     "linkEndsIn": "Link expires in {n} days",
     "cancelInvite": "Cancel",

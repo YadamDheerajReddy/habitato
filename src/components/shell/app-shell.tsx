@@ -21,7 +21,7 @@ type AppShellProps = {
 export function AppShell({ communityName, base, meHref = "/me", viewer, others = [], children }: AppShellProps) {
   const href = (item: NavKey) => (item === "me" ? meHref : `${base}${NAV_PATHS[item]}`);
   return (
-    <div className="min-h-dvh md:pl-[88px] lg:pl-[232px] print:pl-0!">
+    <div className="min-h-dvh print:min-h-0 md:pl-[88px] lg:pl-[232px] print:pl-0!">
       <a
         href="#main"
         className="sr-only z-50 rounded-md bg-card px-4 py-3 font-semibold focus:not-sr-only focus:fixed focus:top-2 focus:left-2"

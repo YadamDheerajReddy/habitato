@@ -62,8 +62,10 @@ function PlaceRow({ place, first, last, all, type, onOpen }: { place: Item; firs
         {holds ? (
           <button type="button" aria-expanded={shown} onClick={() => setShown(!shown)} className="flex min-h-11 min-w-0 flex-1 items-center gap-2 rounded-md px-2 text-left">
             <Arrow aria-hidden="true" className="size-4 shrink-0" />
-            <span className="truncate font-semibold">{place.name}</span>
-            <span className="shrink-0 text-sm text-muted-foreground">{t("places.inside", { n: inside.length })}</span>
+            <span className="min-w-0 py-1">
+              <span className="block font-semibold break-words">{place.name}</span>
+              <span className="block text-sm text-muted-foreground">{t("places.inside", { n: inside.length })}</span>
+            </span>
           </button>
         ) : (
           <span className="flex min-w-0 flex-1 items-center gap-2 px-2">

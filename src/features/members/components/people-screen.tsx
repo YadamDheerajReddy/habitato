@@ -123,7 +123,7 @@ export function PeopleScreen(props: PeopleProps) {
           <ul className="divide-y rounded-md border bg-card">
             {listed.map((member) => (
               <li key={member.id}>
-                <button type="button" onClick={() => setOpenId(member.id)} className="grid w-full gap-x-4 gap-y-1 px-4 py-3 text-left hover:bg-subtle sm:grid-cols-[1fr_1fr_auto] sm:items-center">
+                <button type="button" onClick={() => setOpenId(member.id)} className="grid w-full gap-x-4 gap-y-1 px-4 py-3 text-left hover:bg-subtle sm:grid-cols-[1fr_1fr_12rem] sm:items-center">
                   <Person name={member.name} role={member.role} communityType={type} photoUrl={member.photo} />
                   <span className="text-sm">
                     <span className="block">{[member.role === "resident" ? describe(type, member.role, member.residency) : null, member.place].filter(Boolean).join(", ")}</span>
@@ -134,14 +134,14 @@ export function PeopleScreen(props: PeopleProps) {
               </li>
             ))}
             {invited.map((invite) => (
-              <li key={invite.id} className="grid gap-x-4 gap-y-1 px-4 py-3 sm:grid-cols-[1fr_1fr_auto] sm:items-center">
+              <li key={invite.id} className="grid gap-x-4 gap-y-1 px-4 py-3 sm:grid-cols-[1fr_1fr_12rem] sm:items-center">
                 <span>
                   <span className="block font-semibold">{invite.kind === "poster" ? t("people.poster") : (invite.name ?? t("people.noName"))}</span>
                   <span className="block text-sm text-muted-foreground">
                     {invite.kind === "poster" ? (invite.place ?? t("people.wholeCommunity")) : [describe(type, invite.role, invite.residency), invite.place].filter(Boolean).join(", ")}
                   </span>
                 </span>
-                <span className="text-sm text-muted-foreground">{linkEnds(invite.expiresAt, today)}{invite.usedCount > 0 && `. ${t("people.used", { n: invite.usedCount })}`}</span>
+                <span className="text-sm text-muted-foreground">{linkEnds(invite.expiresAt, today)}{invite.usedCount > 0 && `. ${t(invite.usedCount === 1 ? "people.usedOnce" : "people.used", { n: invite.usedCount })}`}</span>
                 <span className="flex items-center gap-3">
                   <Chip tone="info">{t("people.filter.invited")}</Chip>
                   {mayManage(viewer.role, invite.role) && <CancelInvite invite={invite} />}

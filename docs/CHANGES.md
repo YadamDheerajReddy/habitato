@@ -74,3 +74,5 @@ Security advisor after this phase: no errors. The first row above is now 39, for
 | 03, Report | Five photos for each report. | The database allows ten on one issue, which leaves room for the people who fix it. |
 | 05, section 1 | The issue page answers "does not exist" for a sensitive report, even to a handler. | It opens in the Safe Desk, in Phase 8. |
 | 02, section 7 | `SUPABASE_SECRET_KEY` is now required. The app does not build without it. | Photo uploads are signed with it. |
+
+Security advisor after this phase: no errors. The count of functions is now 40, for `start_upload`. `list_issues` is not counted, because it runs with the rights of the person asking.

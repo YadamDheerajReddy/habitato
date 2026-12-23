@@ -58,3 +58,5 @@ Run on `habitato-dev`, 23 December 2026. No errors. The warnings that remain, an
 | 05, section 3 | "Asha will lose access now. Their past reports stay." | We do not know anyone's pronouns. |
 | 05, section 3 | The three-step introduction for staff waits for the Jobs screen in Phase 4. | It explains buttons that do not exist yet. |
 | 05, section 2 | Menu items of later phases open a page that says so. | A dead link would look broken. |
+
+Security advisor after this phase: no errors. The first row above is now 39, for the five functions listed here. Nothing else changed.

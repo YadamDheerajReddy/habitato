@@ -685,7 +685,7 @@
     "oneSent": "Your photo is added.",
     "allSent": "All {n} photos are added.",
     "sentOne": "Added",
-    "retry": "Try photo {n} again",
+    "retry": "Try again, photo {n}",
     "alt": {
       "report": "Photo of the issue, added by the reporter",
       "before": "Photo before the work",

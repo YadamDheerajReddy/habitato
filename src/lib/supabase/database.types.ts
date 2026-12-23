@@ -1415,8 +1415,8 @@ export type Database = {
           created_at: string
           id: string
           late: boolean
+          location_id: string
           number: number
-          place: string
           resolve_due_at: string
           status: Database["public"]["Enums"]["issue_status"]
           supporter_count: number

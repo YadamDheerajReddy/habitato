@@ -69,7 +69,7 @@ select is(pg_temp.names(', p_whose => ''reported'', p_state => ''all'''), array[
 select tests.login('neighbour');
 select is(pg_temp.names(', p_whose => ''supported'''), array['open'], 'issues I said Me too on');
 select is(pg_temp.names(', p_whose => ''reported'''), array['hidden', 'noisy'], 'an anonymous reporter still finds their own');
-select is((select place from public.list_issues(tests.id('g'), p_search => 'noisy')), 'Cedar C403', 'the place is named the way people say it');
+select is((select location_id from public.list_issues(tests.id('g'), p_search => 'noisy')), tests.id('C403'), 'the list says where');
 select tests.login('handler1');
 select is(pg_temp.names(', p_state => ''all'''), array['done', 'hidden', 'noisy', 'open'], 'a handler does not find sensitive reports in the ordinary list');
 select tests.login('student');

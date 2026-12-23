@@ -185,7 +185,7 @@ test("a lost answer makes one issue, a lost photo can be sent again, and conduct
   await expect(admin.getByText("1 photo did not upload. Try again.")).toBeVisible();
   await look(admin, "report-photo-failed");
   await admin.unroute("**/object/upload/sign/**");
-  await admin.getByRole("button", { name: "Try photo 1 again" }).click();
+  await admin.getByRole("button", { name: "Try again, photo 1" }).click();
   await expect(admin.getByText("Your photo is added.")).toBeVisible();
   await admin.goto(`/c/${slug}/issues`);
   await expect(admin.getByRole("link", { name: /Corridor light is broken/ })).toHaveCount(1);

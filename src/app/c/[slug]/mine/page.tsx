@@ -4,7 +4,7 @@ import { z } from "zod";
 import { BackLink } from "@/components/back-link";
 import { Message } from "@/components/states/message";
 import { Button } from "@/components/ui/button";
-import { getCategories } from "@/features/community/queries";
+import { getCategories, getPlaces } from "@/features/community/queries";
 import { IssueList } from "@/features/issues/components/issue-list";
 import { getCommunity, listIssues } from "@/features/issues/queries";
 import { filterSchema } from "@/features/issues/schema";
@@ -21,8 +21,8 @@ export default async function MyIssuesPage({ params, searchParams }: PageProps<"
   const query = await searchParams;
   const show = z.enum(["reported", "supported"]).catch("reported").parse(query.show);
   const { after } = filterSchema.parse({ after: query.after });
-  const [community, categories, { issues, next }] = await Promise.all([
-    getCommunity(member.community_id), getCategories(member.community_id), listIssues(member.community_id, { state: "all", after }, show),
+  const [community, categories, places, { issues, next }] = await Promise.all([
+    getCommunity(member.community_id), getCategories(member.community_id), getPlaces(member.community_id), listIssues(member.community_id, { state: "all", after }, show),
   ]);
   return (
     <div className="grid gap-6">
@@ -43,7 +43,7 @@ export default async function MyIssuesPage({ params, searchParams }: PageProps<"
         </ul>
       </nav>
       {issues.length > 0 ? (
-        <IssueList issues={issues} next={next} slug={slug} prefix={community.prefix} categories={categories} nextHref={(key) => `/c/${slug}/mine?show=${show}&after=${encodeURIComponent(key)}`} />
+        <IssueList issues={issues} next={next} slug={slug} prefix={community.prefix} categories={categories} places={places} nextHref={(key) => `/c/${slug}/mine?show=${show}&after=${encodeURIComponent(key)}`} />
       ) : (
         <Message title={t(show === "reported" ? "mine.none" : "mine.noneSupported")} body={t(show === "reported" ? "mine.noneBody" : "mine.noneSupportedBody")} className="mx-0"
           action={<Button asChild><Link href={`/c/${slug}/${show === "reported" ? "report" : "issues"}`}>{t(show === "reported" ? "report.title" : "home.seeIssues")}</Link></Button>} />

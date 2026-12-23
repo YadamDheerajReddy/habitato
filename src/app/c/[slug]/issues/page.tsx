@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Plus } from "lucide-react";
 import { Message } from "@/components/states/message";
 import { Button } from "@/components/ui/button";
 import { getCategories, getPlaces } from "@/features/community/queries";
@@ -31,16 +30,13 @@ export default async function IssuesPage({ params, searchParams }: PageProps<"/c
     <div className="grid gap-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="type-title">{t("nav.issues")}</h1>
-        <div className="flex flex-wrap gap-2">
-          <Button asChild variant="outline"><Link href={`/c/${slug}/mine`}>{t("nav.mine")}</Link></Button>
-          <Button asChild className="hidden md:inline-flex"><Link href={`/c/${slug}/report`}><Plus aria-hidden="true" />{t("report.title")}</Link></Button>
-        </div>
+        <Button asChild variant="outline" className="md:hidden"><Link href={`/c/${slug}/mine`}>{t("nav.mine")}</Link></Button>
       </div>
       {/* The key empties the search box when the filters are cleared. */}
       <IssueFilters key={filters.q} filters={filters} blocks={blocks.map(({ id, name }) => ({ id, name }))}
         categories={categories.filter((category) => !category.is_sensitive).map(({ id, name }) => ({ id, name }))} />
       {issues.length > 0 ? (
-        <IssueList issues={issues} next={next} slug={slug} prefix={community.prefix} categories={categories} nextHref={address} />
+        <IssueList issues={issues} next={next} slug={slug} prefix={community.prefix} categories={categories} places={places} nextHref={address} />
       ) : filters.after ? (
         <Message title={t("issues.end")} action={<Button asChild variant="outline"><Link href={address()}>{t("issues.newest")}</Link></Button>} className="mx-0" />
       ) : plain ? (

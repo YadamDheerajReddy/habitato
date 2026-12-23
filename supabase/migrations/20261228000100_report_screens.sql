@@ -58,7 +58,7 @@ end $$;
 create function public.list_issues(p_community uuid, p_state text default 'open', p_whose text default 'all', p_block uuid default null,
   p_category uuid default null, p_search text default null, p_before timestamptz default null, p_before_id uuid default null, p_limit integer default 25)
 returns table (id uuid, number integer, created_at timestamptz, title text, status public.issue_status, visibility public.issue_visibility,
-  category_id uuid, place text, supporter_count integer, resolve_due_at timestamptz, late boolean)
+  category_id uuid, location_id uuid, supporter_count integer, resolve_due_at timestamptz, late boolean)
 language sql stable security invoker set search_path = ''
 as $$
   with recursive inside as (
@@ -69,7 +69,7 @@ as $$
     select '%' || replace(replace(replace(btrim(p_search), '\', '\\'), '%', '\%'), '_', '\_') || '%' as words,
       substring(p_search from '^\s*(?:[A-Za-z]{2,5}\s*-\s*|#)?0*([1-9][0-9]{0,8})\s*$')::integer as number
   )
-  select i.id, i.number, i.created_at, i.title, i.status, i.visibility, i.category_id, private.place_label(i.location_id), i.supporter_count, i.resolve_due_at,
+  select i.id, i.number, i.created_at, i.title, i.status, i.visibility, i.category_id, i.location_id, i.supporter_count, i.resolve_due_at,
     private.is_open(i.status) and i.status <> 'on_hold' and i.resolve_due_at < private.clock()
   from public.issues i cross join asked
   where i.community_id = p_community and i.visibility <> 'sensitive'
@@ -94,5 +94,3 @@ revoke all on function private.check_photo_rights(public.issues, public.attachme
   public.list_issues(uuid, text, text, uuid, uuid, text, timestamptz, uuid, integer) from public, anon, authenticated, service_role;
 grant execute on function public.start_upload(uuid, public.attachment_kind, text),
   public.list_issues(uuid, text, text, uuid, uuid, text, timestamptz, uuid, integer) to authenticated;
--- The list names places. The API cannot reach the private schema, so this opens nothing else.
-grant execute on function private.place_label(uuid) to authenticated;

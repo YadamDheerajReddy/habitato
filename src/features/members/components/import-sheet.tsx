@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { t } from "@/lib/i18n";
 import { failureText } from "@/lib/result";
+import { useReady } from "@/lib/use-ready";
 import { importInvites } from "../actions";
 import { joinLink, showCode } from "../codes";
 import { checkSheet, COLUMNS, toCsv, type CheckedRow } from "../csv";
@@ -29,6 +30,7 @@ function download(name: string, rows: string[][]) {
 }
 
 export function ImportSheet({ community, units, today }: Props) {
+  const ready = useReady();
   const [rows, setRows] = useState<CheckedRow[]>();
   const [slips, setSlips] = useState<Slip[]>([]);
   const [problem, setProblem] = useState<string>();
@@ -82,7 +84,7 @@ export function ImportSheet({ community, units, today }: Props) {
             <li>{t(hostel ? "import.step2Hostel" : "import.step2")}</li>
             <li>
               <Field label={t("import.step3")}>
-                {(control) => <Input {...control} type="file" accept=".csv,text/csv" className="h-auto" onChange={(event) => { void read(event.target.files?.[0]); event.target.value = ""; }} />}
+                {(control) => <Input {...control} type="file" disabled={!ready} accept=".csv,text/csv" className="h-auto" onChange={(event) => { void read(event.target.files?.[0]); event.target.value = ""; }} />}
               </Field>
             </li>
           </ol>

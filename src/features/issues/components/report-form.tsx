@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { Lock, Phone } from "lucide-react";
 import { Check, Choice, Field, FormError } from "@/components/form/field";
 import { Button } from "@/components/ui/button";
@@ -10,6 +10,7 @@ import { CategoryIcon } from "@/features/community/icons";
 import { PRIORITIES, type Priority } from "@/lib/domain";
 import { t } from "@/lib/i18n";
 import { failureText } from "@/lib/result";
+import { useReady } from "@/lib/use-ready";
 import { reportIssue } from "../actions";
 import { dropDraft, loadDraft, newDraft, saveDraft, type Draft } from "../draft";
 import { suggestCategory, suggestPriority } from "../suggest";
@@ -29,11 +30,9 @@ type Props = {
   scanned: string | null;
 };
 
-const noChange = () => () => {};
-
 /** The draft lives on the phone, so the form can only be drawn there. */
 export function ReportForm(props: Props) {
-  const onPhone = useSyncExternalStore(noChange, () => true, () => false);
+  const onPhone = useReady();
   const [round, setRound] = useState(0);
   if (!onPhone) return <div role="status" className="grid max-w-xl gap-4"><span className="sr-only">{t("states.loading")}</span><Skeleton className="h-24" /><Skeleton className="h-11" /><Skeleton className="h-11" /></div>;
   return <Form key={round} {...props} scanned={round ? null : props.scanned} onAgain={() => setRound(round + 1)} />;

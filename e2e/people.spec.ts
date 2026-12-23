@@ -196,6 +196,8 @@ test("a list of 50 with three bad rows flags exactly those three", async ({ brow
   rows[4] = "Person 5,Cedar,999,tenant,";
   rows[17] = ",Cedar,208,owner,";
   rows[40] = "Person 41,Cedar,501,lodger,";
+  // Choosing a file does not wait for the button to work, so wait here.
+  await expect(admin.getByLabel(/Save it as CSV/)).toBeEnabled();
   await admin.getByLabel(/Save it as CSV/).setInputFiles({ name: "people.csv", mimeType: "text/csv", buffer: Buffer.from(["name,block,flat,type,end_date", ...rows].join("\r\n")) });
   await expect(admin.getByText("3 of 50 rows need fixing.")).toBeVisible();
   await expect(admin.getByText("There is no flat Cedar 999.")).toBeVisible();

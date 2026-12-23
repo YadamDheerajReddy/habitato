@@ -103,3 +103,25 @@ test("health reports that the database answered", async ({ request }) => {
   expect(await response.json()).toEqual({ ok: true, database: "answered" });
   expect(response.status()).toBe(200);
 });
+
+test("with reduced motion, a new theme shows at once", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/login");
+  const late = await page.evaluate(async () => {
+    const root = document.documentElement;
+    const texts = [...document.querySelectorAll("main *")].filter((element) => element.children.length === 0 && element.textContent?.trim());
+    const colours = () => texts.map((element) => getComputedStyle(element).color);
+    const settle = () => new Promise((done) => setTimeout(done, 300));
+    root.classList.remove("light", "dark");
+    root.classList.add("light");
+    await settle();
+    const light = colours();
+    root.classList.replace("light", "dark");
+    const atOnce = colours();
+    await settle();
+    const settled = colours();
+    return { changed: settled.filter((colour, index) => colour !== light[index]).length, late: settled.filter((colour, index) => colour !== atOnce[index]).length };
+  });
+  expect(late.changed).toBeGreaterThan(0);
+  expect(late.late).toBe(0);
+});

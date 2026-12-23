@@ -272,7 +272,8 @@
     animation-duration: 0.01ms !important;
     animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    /* None at all: even a very short one on every element leaves text in the old theme's colour for a few frames. */
+    transition-property: none !important;
     scroll-behavior: auto !important;
   }
 }

@@ -14,11 +14,13 @@ type AppShellProps = {
   viewer: Viewer;
   /** The person's other communities. */
   others?: OtherPlace[];
+  /** Beside the community name: the command box, for those who run the place. */
+  tools?: ReactNode;
   children: ReactNode;
 };
 
 /** Bottom bar on phones, icon rail on tablets, 232 px side menu on laptops. */
-export function AppShell({ communityName, base, meHref = "/me", viewer, others = [], children }: AppShellProps) {
+export function AppShell({ communityName, base, meHref = "/me", viewer, others = [], tools, children }: AppShellProps) {
   const href = (item: NavKey) => (item === "me" ? meHref : `${base}${NAV_PATHS[item]}`);
   return (
     <div className="min-h-dvh print:min-h-0 md:pl-[88px] lg:pl-[232px] print:pl-0!">
@@ -52,6 +54,7 @@ export function AppShell({ communityName, base, meHref = "/me", viewer, others =
           <Logo variant="mark" />
         </span>
         <PlaceSwitch name={communityName} others={others} />
+        {tools}
         <span className="hidden gap-2 md:flex">
           <NavLink item="inbox" href={href("inbox")} look="header" />
           <NavLink item="me" href={href("me")} look="header" />

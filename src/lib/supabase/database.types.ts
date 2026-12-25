@@ -1300,7 +1300,7 @@ export type Database = {
       }
       admit_guest: { Args: { p_gate: string; p_pass: string }; Returns: Json }
       assign_issue: {
-        Args: { p_issue: string; p_person: string }
+        Args: { p_issue: string; p_person: string; p_seen?: Json }
         Returns: Json
       }
       cancel_guest_pass: { Args: { p_pass: string }; Returns: Json }
@@ -1481,6 +1481,7 @@ export type Database = {
           p_issue: string
           p_priority: Database["public"]["Enums"]["issue_priority"]
           p_reason: string
+          p_seen?: Json
         }
         Returns: Json
       }
@@ -1507,6 +1508,7 @@ export type Database = {
         Args: {
           p_issue: string
           p_note?: string
+          p_seen?: Json
           p_to: Database["public"]["Enums"]["issue_status"]
         }
         Returns: Json

@@ -3,7 +3,7 @@
     "name": "Habitato",
     "tagline": "The lights go out when the problem is solved.",
     "description": "Habitato tracks every complaint in your community in the open, from the first report to the resident saying it is fixed.",
-    "building": "We are still building this. You can set up a community, add people, report problems and follow them. Tools for the people who fix them come next.",
+    "building": "We are still building this. You can set up a community, add people, report problems, and get them fixed. Alerts and automatic reminders come next.",
     "skip": "Skip to main content"
   },
   "status": {
@@ -88,7 +88,6 @@
     "hold": {
       "title": "Why is this on hold?",
       "action": "Put on hold",
-      "quick": "Common reasons",
       "part": "Waiting for a part",
       "noOne": "No one home",
       "specialist": "Needs a specialist",
@@ -96,11 +95,24 @@
     },
     "resolve": {
       "title": "What was done?",
-      "action": "Mark fixed"
+      "action": "Mark fixed",
+      "repaired": "Repaired",
+      "replaced": "Replaced a part",
+      "cleaned": "Cleaned"
     },
     "reopen": {
       "title": "What is still wrong?",
       "action": "Reopen issue"
+    },
+    "quick": "Common answers",
+    "note": "Note",
+    "appeal": {
+      "title": "Why should this be looked at again?",
+      "action": "Appeal"
+    },
+    "priority": {
+      "title": "Why change the priority?",
+      "action": "Change priority"
     }
   },
   "states": {
@@ -690,8 +702,16 @@
       "report": "Photo of the issue, added by the reporter",
       "before": "Photo before the work",
       "after": "Photo after the work",
-      "comment": "Photo added to a comment"
-    }
+      "comment": "Photo added later"
+    },
+    "after": "Take a photo of the result",
+    "addMore": "Add a photo",
+    "send": "Send photos",
+    "before": "Before",
+    "showBefore": "Show before",
+    "showAfter": "Show after",
+    "afterWord": "After",
+    "compare": "Slide between before and after"
   },
   "issues": {
     "search": "Search words or code",
@@ -772,5 +792,146 @@
       "merged": "Joined with another issue",
       "withdrawn": "Withdrawn by the reporter"
     }
+  },
+  "work": {
+    "actions": {
+      "acknowledge": "Mark as seen",
+      "assign": "Assign",
+      "reassign": "Give to someone else",
+      "start": "Start",
+      "resume": "Start again",
+      "hold": "Put on hold",
+      "resolve": "Mark fixed",
+      "confirm": "Yes, fixed",
+      "notYet": "Not yet",
+      "reopen": "Reopen",
+      "appeal": "Appeal",
+      "priority": "Change priority",
+      "withdraw": "Withdraw",
+      "decline": "Decline"
+    },
+    "label": "What you can do",
+    "ask": "{name} says this is fixed. Is it?",
+    "askOffice": "The office says this is fixed. Is it?",
+    "reopenUntil": "If the problem comes back, you can reopen this until {time}.",
+    "alreadyDone": "You already did this. Here is the latest version.",
+    "changedFirst": "{who} changed this first: {what}. Here is the latest version.",
+    "noPhotoMissing": "Add a photo, or say why there is none.",
+    "noPhotoLabel": "No photo? Say why",
+    "noPhotoNote": "No photo: {reason}",
+    "photoFailed": "The photo did not upload. Try again, or remove it and say why.",
+    "reopenedNoPhoto": "This is open again, but the photo did not upload. Try again, or cancel.",
+    "assignTitle": "Who should fix this?",
+    "assignBody": "They will see it in their jobs.",
+    "handles": "Handles {category}",
+    "otherPeople": "Other people",
+    "noJobs": "No open jobs",
+    "oneJob": "1 open job",
+    "jobs": "{n} open jobs",
+    "has": "Has it now",
+    "noWorkers": "Nobody can be given work yet. Add staff first.",
+    "withdrawTitle": "Withdraw this report?",
+    "withdrawBody": "Nobody will work on it. You cannot undo this, but you can report it again.",
+    "newDue": "New deadline: {time}.",
+    "newLate": "The deadline becomes {time}, which has passed. It will show as overdue at once.",
+    "from": "The time is counted from when it was reported."
+  },
+  "comments": {
+    "title": "Comments",
+    "none": "No comments yet.",
+    "label": "Add a comment",
+    "placeholderNote": "Write an internal note",
+    "internal": "Internal note",
+    "internalHint": "Only staff and the office can read this. The reporter cannot.",
+    "send": "Send",
+    "hidden": "You will appear as “Reporter”.",
+    "gone": "Someone who left",
+    "sending": "Sending",
+    "empty": "Write something first.",
+    "readers": "Everyone who can see this issue can read comments."
+  },
+  "rating": {
+    "title": "How well was it fixed?",
+    "star": "1 star",
+    "manyStars": "{n} stars",
+    "words": "Anything to add? (optional)",
+    "send": "Send rating",
+    "result": "Rated {n} of 5",
+    "missing": "Choose a number of stars."
+  },
+  "board": {
+    "title": "Board",
+    "summary": "{open} open, {late} overdue",
+    "search": "Search this board",
+    "noMatch": "Nothing matches here.",
+    "columns": {
+      "new": "New",
+      "assigned": "Assigned",
+      "progress": "In progress",
+      "resolved": "Resolved"
+    },
+    "overdue": "{code} is overdue.",
+    "alsoLate": "{n} more are overdue.",
+    "oneMoreLate": "1 more is overdue.",
+    "told": {
+      "1": "The person who has it and the managers were told at {time}.",
+      "2": "The committee was told at {time}.",
+      "3": "The admin was told at {time}."
+    },
+    "open": "Open",
+    "replyIn": "Reply in {time}",
+    "waiting": "Waiting for the reporter",
+    "nobody": "Nobody has it",
+    "more": "Actions for {code}",
+    "empty": {
+      "new": "Nothing new.",
+      "assigned": "Nothing is waiting to start.",
+      "progress": "Nothing is being worked on.",
+      "resolved": "Nothing is waiting for an answer."
+    },
+    "none": "No open issues in {place}.",
+    "noneBody": "New reports appear here by themselves.",
+    "limit": "Showing the {n} most urgent of {total}.",
+    "refused": {
+      "assignFirst": "Choose who fixes it first.",
+      "startFirst": "Work has to start before it can be marked as fixed.",
+      "reporterDecides": "Only the reporter can say if it is fixed.",
+      "noWayBack": "An issue cannot go back to this column."
+    },
+    "hint": "Drag a card to the next column, or use its menu."
+  },
+  "jobs": {
+    "title": "Jobs",
+    "todo": "To do",
+    "waiting": "Waiting for reporter",
+    "next": "Next",
+    "none": "You have no jobs now.",
+    "noneBody": "A new job appears here by itself.",
+    "noneWaiting": "Nothing is waiting for an answer.",
+    "noneWaitingBody": "After you mark a job fixed, it stays here until the reporter answers.",
+    "by": "Fix by {time}",
+    "details": "See everything",
+    "introTitle": "How a job works",
+    "intro": {
+      "start": "Tap Start when you begin.",
+      "photo": "Take a photo when it is done.",
+      "fixed": "Tap Mark fixed. The reporter is asked if it is right."
+    },
+    "gotIt": "Got it",
+    "answered": "We asked the reporter if it is fixed."
+  },
+  "find": {
+    "open": "Search or jump to",
+    "key": "Ctrl K",
+    "title": "Search or jump to",
+    "body": "Issues, people, places and pages",
+    "placeholder": "Type a name, a code or a page",
+    "pages": "Go to",
+    "issues": "Issues",
+    "people": "People",
+    "places": "Places",
+    "none": "Nothing found.",
+    "failed": "We could not search. Try again.",
+    "searching": "Searching"
   }
 }

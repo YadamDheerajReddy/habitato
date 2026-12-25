@@ -31,14 +31,14 @@ export type PeopleProps = {
 const FILTERS = ["everyone", "requests", "invited", "active", "leaving", "suspended", "left"] as const;
 type Filter = (typeof FILTERS)[number];
 
-export function PeopleScreen(props: PeopleProps) {
+export function PeopleScreen({ openMember, ...props }: PeopleProps & { openMember?: string }) {
   const { community, viewer, members, invites, blocks, work, today } = props;
   const [search, setSearch] = useState("");
   const [block, setBlock] = useState("");
   const [role, setRole] = useState("");
   const [filter, setFilter] = useState<Filter>("everyone");
   const [adding, setAdding] = useState<"choose" | "one" | null>(null);
-  const [openId, setOpenId] = useState<string>();
+  const [openId, setOpenId] = useState(openMember);
   const type = community.type;
 
   const matches = (person: { name: string | null; place: string | null; blockId: string | null; role: MemberRole }) =>

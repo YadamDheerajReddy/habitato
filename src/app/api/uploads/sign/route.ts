@@ -18,7 +18,7 @@ export async function POST(request: Request) {
   const input = uploadSchema.safeParse(await request.json().catch(() => null));
   if (!input.success) return refuse("INVALID_INPUT", 400);
 
-  const { data, error } = await supabase.rpc("start_upload", { p_issue: input.data.issue, p_kind: "report", p_extension: input.data.extension });
+  const { data, error } = await supabase.rpc("start_upload", { p_issue: input.data.issue, p_kind: input.data.kind, p_extension: input.data.extension });
   if (error) {
     const { code } = failure(error);
     return refuse(code, statuses[code] ?? 400);

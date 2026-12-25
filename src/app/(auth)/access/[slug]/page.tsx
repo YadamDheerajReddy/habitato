@@ -25,7 +25,7 @@ export default async function AccessPage({ params }: PageProps<"/access/[slug]">
   return (
     <div className="grid justify-items-start gap-4">
       {/* Approval and refusal both arrive here without a reload. */}
-      <LiveRefresh filter={`user_id=eq.${userId}`} everySeconds={20} />
+      <LiveRefresh watch={[{ table: "memberships", filter: `user_id=eq.${userId}` }]} everySeconds={20} />
       <div role="status" className="grid gap-4">
         <h1 className="type-title">{t(title, values)}</h1>
         <p>{t(body, values)}</p>

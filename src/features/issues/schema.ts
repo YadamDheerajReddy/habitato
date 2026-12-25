@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { PRIORITIES } from "@/lib/domain";
+import { ISSUE_STATUSES, PRIORITIES, REASON_MAX } from "@/lib/domain";
 import { TEXT_MAX, TEXT_MIN } from "./text";
 
 export const reportSchema = z.object({
@@ -17,10 +17,27 @@ export type ReportInput = z.input<typeof reportSchema>;
 
 export const issueSchema = z.object({ issue: z.uuid() });
 
-export const uploadSchema = z.object({ issue: z.uuid(), extension: z.enum(["webp", "jpg"]) });
+/** What the screen was showing when the person pressed the button. */
+const seen = z.object({ status: z.enum(ISSUE_STATUSES), assignee_id: z.uuid().nullable(), priority: z.enum(PRIORITIES) });
+const reason = z.string().trim().max(REASON_MAX);
+
+export const moveSchema = z.object({ issue: z.uuid(), to: z.enum(ISSUE_STATUSES), note: reason.optional(), noPhoto: z.string().trim().max(200).optional(), seen });
+export const assignSchema = z.object({ issue: z.uuid(), person: z.uuid(), seen });
+export const prioritySchema = z.object({ issue: z.uuid(), priority: z.enum(PRIORITIES), reason: reason.min(1), seen });
+
+export const COMMENT_MAX = 2000;
+export const commentSchema = z.object({ issue: z.uuid(), body: z.string().trim().min(1).max(COMMENT_MAX), internal: z.boolean() });
+export const FEEDBACK_MAX = 500;
+export const ratingSchema = z.object({ issue: z.uuid(), rating: z.int().min(1).max(5), feedback: z.string().trim().max(FEEDBACK_MAX).optional() });
+export const findSchema = z.object({ community: z.uuid(), words: z.string().trim().min(2).max(60) });
+
+const kind = z.enum(["report", "before", "after", "comment"]);
+export type PhotoKind = z.output<typeof kind>;
+export const uploadSchema = z.object({ issue: z.uuid(), kind, extension: z.enum(["webp", "jpg"]) });
 const path = z.string().max(200);
 export const photoSchema = z.object({
   issue: z.uuid(),
+  kind,
   photo: path,
   thumb: path,
   mime: z.enum(["image/webp", "image/jpeg"]),

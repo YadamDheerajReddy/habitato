@@ -2,15 +2,16 @@ import { z } from "zod";
 import { createClient } from "@/lib/supabase/browser";
 import { extensionOf, type Shrunk } from "@/lib/photo";
 import { attachPhoto } from "./actions";
+import type { PhotoKind } from "./schema";
 
 const slot = z.object({ path: z.string(), token: z.string() });
 const signed = z.object({ photo: slot, thumb: slot });
 export type Uploaded = { photo: string; thumb: string };
 
 /** Sends the two files. Throws when anything goes wrong; the caller offers to try again. */
-export async function sendFiles(issue: string, { photo, thumb }: Shrunk): Promise<Uploaded> {
+export async function sendFiles(issue: string, kind: PhotoKind, { photo, thumb }: Shrunk): Promise<Uploaded> {
   const response = await fetch("/api/uploads/sign", {
-    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ issue, extension: extensionOf(photo.blob) }),
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ issue, kind, extension: extensionOf(photo.blob) }),
   });
   if (!response.ok) throw new Error("not signed");
   const to = signed.parse(await response.json());
@@ -23,9 +24,9 @@ export async function sendFiles(issue: string, { photo, thumb }: Shrunk): Promis
   return { photo: to.photo.path, thumb: to.thumb.path };
 }
 
-export async function recordPhoto(issue: string, paths: Uploaded, { photo }: Shrunk) {
+export async function recordPhoto(issue: string, kind: PhotoKind, paths: Uploaded, { photo }: Shrunk) {
   const result = await attachPhoto({
-    issue, ...paths, mime: photo.blob.type === "image/webp" ? "image/webp" : "image/jpeg", bytes: photo.blob.size, width: photo.width, height: photo.height,
+    issue, kind, ...paths, mime: photo.blob.type === "image/webp" ? "image/webp" : "image/jpeg", bytes: photo.blob.size, width: photo.width, height: photo.height,
   });
   if (!result.ok) throw new Error(result.code);
 }

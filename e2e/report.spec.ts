@@ -1,35 +1,8 @@
 import { expect, test, type Page } from "@playwright/test";
-import { addTenant, letters, look, newPerson, setUp } from "./helpers";
+import { addTenant, letters, look, newPerson, phonePhoto, setUp } from "./helpers";
 
 test.skip(!process.env.E2E_DATABASE, "Set E2E_DATABASE=1 when a database is running");
 test.describe.configure({ timeout: 150_000 });
-
-/** A large JPEG that says where it was taken, as a phone camera makes them. */
-async function phonePhoto(page: Page) {
-  const base64 = await page.evaluate(() => {
-    const canvas = document.createElement("canvas");
-    canvas.width = 2400;
-    canvas.height = 1200;
-    const context = canvas.getContext("2d")!;
-    for (let x = 0; x < 24; x++) {
-      context.fillStyle = `hsl(${x * 15} 60% 50%)`;
-      context.fillRect(x * 100, 0, 100, 1200);
-    }
-    return canvas.toDataURL("image/jpeg").split(",")[1];
-  });
-  const plain = Buffer.from(base64, "base64");
-  const tiff = Buffer.alloc(44);
-  tiff.write("II*\0", 0, "latin1");
-  tiff.writeUInt32LE(8, 4);
-  tiff.writeUInt16LE(1, 8); // One entry: the address of the GPS block.
-  tiff.writeUInt16LE(0x8825, 10); tiff.writeUInt16LE(4, 12); tiff.writeUInt32LE(1, 14); tiff.writeUInt32LE(26, 18);
-  tiff.writeUInt16LE(1, 26); // One entry: north.
-  tiff.writeUInt16LE(1, 28); tiff.writeUInt16LE(2, 30); tiff.writeUInt32LE(2, 32); tiff.write("N\0", 36, "latin1");
-  const body = Buffer.concat([Buffer.from("Exif\0\0", "latin1"), tiff]);
-  const head = Buffer.from([0xff, 0xe1, 0, 0]);
-  head.writeUInt16BE(body.length + 2, 2);
-  return { name: "leak.jpg", mimeType: "image/jpeg", buffer: Buffer.concat([plain.subarray(0, 2), head, body, plain.subarray(2)]) };
-}
 
 const send = (page: Page) => page.getByRole("button", { name: "Report issue" }).click();
 

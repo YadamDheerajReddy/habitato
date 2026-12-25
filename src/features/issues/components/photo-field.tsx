@@ -1,16 +1,22 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { Camera, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { t } from "@/lib/i18n";
 import { MAX_PHOTOS, type PickedPhoto } from "./use-photos";
 
-type Props = { photos: PickedPhoto[]; onAdd: (files: File[]) => void; onRemove: (id: string) => void };
+type Props = {
+  photos: PickedPhoto[]; onAdd: (files: File[]) => void; onRemove: (id: string) => void; max?: number; label?: string;
+  /** Goes straight to the camera on a phone, as soon as this appears. A computer opens a file window instead. */
+  camera?: boolean;
+};
 
-export function PhotoField({ photos, onAdd, onRemove }: Props) {
+export function PhotoField({ photos, onAdd, onRemove, max = MAX_PHOTOS, label = t("photo.add"), camera = false }: Props) {
   const picker = useRef<HTMLInputElement>(null);
+  // The tap that opened this still counts for a moment. Without one, browsers refuse to open the camera.
+  useEffect(() => { if (camera && navigator.userActivation?.isActive) picker.current?.click(); }, [camera]);
   return (
     <div className="grid justify-items-start gap-3">
       {photos.length > 0 && (
@@ -28,9 +34,9 @@ export function PhotoField({ photos, onAdd, onRemove }: Props) {
           ))}
         </ul>
       )}
-      {photos.length < MAX_PHOTOS && <Button type="button" variant="outline" onClick={() => picker.current?.click()}><Camera aria-hidden="true" />{t(photos.length ? "photo.another" : "photo.add")}</Button>}
-      <p className="text-sm text-muted-foreground">{t("photo.hint", { max: MAX_PHOTOS })}</p>
-      <input ref={picker} type="file" accept="image/*" multiple hidden aria-label={t("photo.add")}
+      {photos.length < max && <Button type="button" variant="outline" onClick={() => picker.current?.click()}><Camera aria-hidden="true" />{photos.length ? t("photo.another") : label}</Button>}
+      <p className="text-sm text-muted-foreground">{t("photo.hint", { max })}</p>
+      <input ref={picker} type="file" accept="image/*" multiple={!camera} capture={camera ? "environment" : undefined} hidden aria-label={label}
         onChange={(event) => { const files = [...(event.target.files ?? [])]; event.target.value = ""; if (files.length) onAdd(files); }} />
     </div>
   );

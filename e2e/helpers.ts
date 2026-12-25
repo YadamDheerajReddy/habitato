@@ -46,6 +46,8 @@ export async function look(page: Page, name: string) {
   await expect(page.locator("h1, [role=dialog] h2").first()).toBeVisible();
   for (const theme of ["light", "dark"] as const) {
     await page.evaluate((value) => { document.documentElement.classList.remove("light", "dark"); document.documentElement.classList.add(value); }, theme);
+    // Checked when it stands still. Half-faded text has no true contrast.
+    await expect.poll(() => page.evaluate(() => document.getAnimations().filter((item) => item.playState === "running" && item.effect?.getTiming().iterations !== Infinity).length)).toBe(0);
     const { violations } = await new AxeBuilder({ page }).analyze();
     expect.soft(violations.map((v) => `${name} ${theme} ${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);

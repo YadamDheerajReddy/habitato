@@ -79,7 +79,7 @@ test("from report to closed on three screens side by side, and nobody refreshes"
   await expect(ravi.getByRole("heading", { name: "Water is dripping from the ceiling" })).toBeVisible();
   await look(ravi, "jobs");
   await ravi.getByRole("button", { name: "Start", exact: true }).click();
-  await expect(ana.getByText("In progress", { exact: true })).toBeVisible();
+  await expect(ana.getByRole("main").getByText("In progress", { exact: true }).first()).toBeVisible();
   await expect((await column(meera, "In progress")).getByText("Water is dripping from the ceiling")).toBeVisible();
 
   // One tap is enough of a reason, and the reporter reads it.
@@ -190,6 +190,8 @@ test("two managers at once, reasons that cannot be skipped, an appeal, and a han
     await card("Water pipe").dragTo(to("Assigned"));
     await admin.getByRole("dialog").getByRole("button", { name: /Ravi Plumber/ }).click();
     await expect(to("Assigned").getByText("Water pipe is loud at night")).toBeVisible();
+    // It can move again once the server has answered.
+    await expect(card("Water pipe").getByRole("button")).toBeEnabled();
     await card("Water pipe").dragTo(to("In progress"));
     await expect(to("In progress").getByText("Water pipe is loud at night")).toBeVisible();
     await expect(card("Water pipe").getByRole("button")).toBeEnabled();
@@ -226,7 +228,7 @@ test("two managers at once, reasons that cannot be skipped, an appeal, and a han
   await ana.getByRole("button", { name: "Appeal" }).click();
   await ana.getByRole("dialog").getByLabel("Reason").fill("Only one wall was painted");
   await ana.getByRole("dialog").getByRole("button", { name: "Appeal" }).click();
-  await expect(ana.getByText("Reopened", { exact: true })).toBeVisible();
+  await expect(ana.getByRole("main").getByText("Reopened", { exact: true }).first()).toBeVisible();
   await expect(ana.getByRole("button", { name: "Appeal" })).toHaveCount(0);
 
   // The command box finds an issue, then a person.

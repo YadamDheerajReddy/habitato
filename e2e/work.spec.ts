@@ -10,6 +10,8 @@ const stayed = (page: Page) => page.evaluate(() => (window as { stayed?: boolean
 
 /** Phones show one column at a time. */
 async function column(page: Page, name: "New" | "Assigned" | "In progress" | "Resolved") {
+  // Everything behind a dialog is hidden until it has closed.
+  await expect(page.getByRole("dialog")).toHaveCount(0);
   const button = page.getByRole("group", { name: "Board" }).getByRole("button", { name: new RegExp(`^${name}`) });
   if (await button.isVisible()) await button.click();
   return page.getByRole("region", { name: new RegExp(`^${name} \\d`) });
@@ -94,15 +96,15 @@ test("from report to closed on three screens side by side, and nobody refreshes"
 
   // An internal note, and a comment everyone may read.
   await ravi.getByRole("link", { name: "See everything" }).click();
-  await ravi.getByLabel("Internal note").check();
+  await ravi.getByRole("checkbox", { name: "Internal note" }).check();
   await ravi.getByLabel("Write an internal note").fill("The flat above has been told twice");
   await ravi.getByRole("button", { name: "Send", exact: true }).click();
   await expect(ravi.getByRole("listitem").filter({ hasText: "The flat above has been told twice" })).toContainText("Internal note");
-  await ravi.getByLabel("Internal note").uncheck();
+  await ravi.getByRole("checkbox", { name: "Internal note" }).uncheck();
   await ravi.getByLabel("Add a comment").fill("I will be back at five with the part");
   await ravi.getByRole("button", { name: "Send", exact: true }).click();
   await expect(ana.getByText("I will be back at five with the part")).toBeVisible();
-  await expect(ana.getByLabel("Internal note")).toHaveCount(0);
+  await expect(ana.getByRole("checkbox", { name: "Internal note" })).toHaveCount(0);
   await look(ravi, "issue-staff");
 
   // Fixed, with a photo of the result.

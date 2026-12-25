@@ -213,7 +213,8 @@ test("two managers at once, reasons that cannot be skipped, an appeal, and a han
   // The new deadline is shown before it is chosen.
   await column(admin, "New");
   await act(admin, paint, "Change priority");
-  await admin.getByRole("dialog").getByRole("radio", { name: "Critical" }).check({ force: true });
+  await admin.getByRole("dialog").getByText("Critical", { exact: true }).click();
+  await expect(admin.getByRole("dialog").getByRole("radio", { name: "Critical" })).toBeChecked();
   await expect(admin.getByText(/^New deadline: .* The time is counted from when it was reported\.$/)).toBeVisible();
   await look(admin, "priority");
   await admin.getByRole("dialog").getByLabel("Reason").fill("The mayor visits tomorrow");

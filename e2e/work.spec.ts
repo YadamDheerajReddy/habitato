@@ -18,10 +18,11 @@ const act = async (page: Page, code: string, action: string) => {
   await page.getByRole("button", { name: `Actions for ${code}` }).click();
   await page.getByRole("menuitem", { name: action, exact: true }).click();
 };
-async function report(page: Page, slug: string, text: string, photo = false) {
+async function report(page: Page, slug: string, text: string, { photo = false, category }: { photo?: boolean; category?: string } = {}) {
   await page.goto(`/c/${slug}/report`);
   await page.getByLabel("What is wrong?").fill(text);
   await page.getByLabel("Where is it?").selectOption("Cedar");
+  if (category) await page.getByText(category, { exact: true }).click();
   if (photo) {
     await page.locator("input[type=file]").setInputFiles(await phonePhoto(page));
     await expect(page.getByRole("img", { name: "Photo 1" })).toBeVisible();
@@ -45,18 +46,18 @@ test("from report to closed on three screens side by side, and nobody refreshes"
   ana.on("response", (response) => received.push(response.text().catch(() => "")));
   ana.on("websocket", (socket) => socket.on("framereceived", ({ payload }) => received.push(Promise.resolve(String(payload)))));
 
-  await expect(ravi).toHaveURL(new RegExp(`/c/${slug}/jobs$`));
+  await expect(ravi).toHaveURL(new RegExp(`/c/${slug}/jobs\\b`));
   await expect(ravi.getByRole("heading", { name: "How a job works" })).toBeVisible();
   await expect(ravi.getByText("You have no jobs now.")).toBeVisible();
   await look(ravi, "jobs-first");
   await ravi.getByRole("button", { name: "Got it" }).click();
   await mark(ravi);
-  await expect(meera).toHaveURL(new RegExp(`/c/${slug}/board$`));
+  await expect(meera).toHaveURL(new RegExp(`/c/${slug}/board\\b`));
   await expect(meera.getByText(/^No open issues in Work/)).toBeVisible();
   await look(meera, "board-empty");
   await mark(meera);
 
-  const code = await report(ana, slug, "Water is dripping from the ceiling. It started this morning.", true);
+  const code = await report(ana, slug, "Water is dripping from the ceiling. It started this morning.", { photo: true });
   await ana.getByRole("link", { name: "See the issue" }).click();
   await expect(ana.getByText("Nobody has this yet")).toBeVisible();
   await expect(ana.getByRole("button", { name: "Withdraw" })).toBeVisible();
@@ -164,7 +165,7 @@ test("two managers at once, reasons that cannot be skipped, an appeal, and a han
   await addWorker(browser, admin, slug, "Ravi Plumber", "Staff", ["Plumbing"]);
   const ana = await addTenant(browser, admin, slug, "Ana Tenant", "101");
   const tap = await report(ana, slug, "Garden tap leaks all day");
-  const paint = await report(ana, slug, "Paint the hall pink please");
+  const paint = await report(ana, slug, "Paint the hall pink please", { category: "Other" });
   const pipe = await report(ana, slug, "Water pipe is loud at night");
 
   // Meera's screen has lost its live connection, so it still shows the old version.

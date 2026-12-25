@@ -13,6 +13,16 @@
   }
 }
 
+/* The states Radix and cmdk mark on their parts, under the short names the shadcn parts use.
+   cmdk also writes "false", so an attribute being there is not enough. */
+@custom-variant data-open (&[data-state="open"], &[data-state="delayed-open"], &[data-state="instant-open"]);
+@custom-variant data-closed (&[data-state="closed"]);
+@custom-variant data-active (&[data-state="active"]);
+@custom-variant data-horizontal (&[data-orientation="horizontal"]);
+@custom-variant data-vertical (&[data-orientation="vertical"]);
+@custom-variant data-selected (&[data-selected="true"]);
+@custom-variant data-disabled (&[data-disabled]:not([data-disabled="false"]));
+
 /* Names and values from document 03, section 3. In that document --muted is the
    secondary TEXT colour, so shadcn's "muted" background is --subtle here. */
 :root {

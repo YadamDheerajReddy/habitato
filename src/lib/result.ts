@@ -2,7 +2,7 @@ import { t } from "@/lib/i18n";
 import type en from "@/messages/en.json";
 
 export type ErrorCode = keyof typeof en.errors;
-export type Failure = { ok: false; code: ErrorCode; field?: string };
+export type Failure = { ok: false; code: ErrorCode; field?: string; /** A fuller sentence than the code alone gives. */ detail?: string };
 export type Result<T = null> = { ok: true; data: T } | Failure;
 
 const known = [
@@ -20,4 +20,4 @@ export function failure(error: { message?: string; code?: string; details?: stri
   return { ok: false, code: "FAILED" };
 }
 
-export const failureText = (result: Failure) => t(`errors.${result.code}`);
+export const failureText = (result: Failure) => result.detail ?? t(`errors.${result.code}`);

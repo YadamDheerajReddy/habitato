@@ -21,4 +21,6 @@ export type ResidencyType = Enums<"residency_type">;
 export type Priority = Enums<"issue_priority">;
 /** Most urgent first. */
 export const PRIORITIES: Priority[] = ["critical", "high", "medium", "low"];
+/** Letters in a written reason. The database refuses longer ones. */
+export const REASON_MAX = 1000;
 export const LOCALES = ["en", "hi", "te"] as const;

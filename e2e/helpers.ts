@@ -44,8 +44,12 @@ export async function setUp(page: Page, kind: "Gated community" | "Hostel", name
 /** Accessible, fits the screen, in both themes. Leaves a picture for people to look at. */
 export async function look(page: Page, name: string) {
   await expect(page.locator("h1, [role=dialog] h2").first()).toBeVisible();
+  // The title arrives just after the page itself. A page that never gets one fails here.
+  await expect(page).toHaveTitle(/\S/);
   for (const theme of ["light", "dark"] as const) {
     await page.evaluate((value) => { document.documentElement.classList.remove("light", "dark"); document.documentElement.classList.add(value); }, theme);
+    // Checked when it stands still. Half-faded text has no true contrast.
+    await expect.poll(() => page.evaluate(() => document.getAnimations().filter((item) => item.playState === "running" && item.effect?.getTiming().iterations !== Infinity).length)).toBe(0);
     const { violations } = await new AxeBuilder({ page }).analyze();
     expect.soft(violations.map((v) => `${name} ${theme} ${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -66,6 +70,50 @@ export async function addTenant(browser: Browser, admin: Page, slug: string, who
   await dialog.getByLabel("Block").selectOption("Cedar");
   await dialog.getByLabel("Flat", { exact: true }).selectOption(flat);
   await dialog.getByRole("radio", { name: "Tenant" }).check();
+  await dialog.getByRole("button", { name: "Make the invitation" }).click();
+  await expect(dialog.getByRole("heading", { name: `Invitation for ${who}` })).toBeVisible();
+  const person = await newPerson(browser, who, `/join?code=${await codeOn(admin)}`);
+  await person.getByRole("button", { name: /^Join / }).click();
+  await person.waitForURL((url) => url.pathname.startsWith(`/c/${slug}`));
+  return person;
+}
+
+/** A large JPEG that says where it was taken, as a phone camera makes them. */
+export async function phonePhoto(page: Page) {
+  const base64 = await page.evaluate(() => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 2400;
+    canvas.height = 1200;
+    const context = canvas.getContext("2d")!;
+    for (let x = 0; x < 24; x++) {
+      context.fillStyle = `hsl(${x * 15} 60% 50%)`;
+      context.fillRect(x * 100, 0, 100, 1200);
+    }
+    return canvas.toDataURL("image/jpeg").split(",")[1];
+  });
+  const plain = Buffer.from(base64, "base64");
+  const tiff = Buffer.alloc(44);
+  tiff.write("II*\0", 0, "latin1");
+  tiff.writeUInt32LE(8, 4);
+  tiff.writeUInt16LE(1, 8); // One entry: the address of the GPS block.
+  tiff.writeUInt16LE(0x8825, 10); tiff.writeUInt16LE(4, 12); tiff.writeUInt32LE(1, 14); tiff.writeUInt32LE(26, 18);
+  tiff.writeUInt16LE(1, 26); // One entry: north.
+  tiff.writeUInt16LE(1, 28); tiff.writeUInt16LE(2, 30); tiff.writeUInt32LE(2, 32); tiff.write("N\0", 36, "latin1");
+  const body = Buffer.concat([Buffer.from("Exif\0\0", "latin1"), tiff]);
+  const head = Buffer.from([0xff, 0xe1, 0, 0]);
+  head.writeUInt16BE(body.length + 2, 2);
+  return { name: "leak.jpg", mimeType: "image/jpeg", buffer: Buffer.concat([plain.subarray(0, 2), head, body, plain.subarray(2)]) };
+}
+
+/** Invites someone who works here, and joins as them on a phone of their own. */
+export async function addWorker(browser: Browser, admin: Page, slug: string, who: string, role: "Staff" | "Manager", work: string[] = []) {
+  await admin.goto(`/c/${slug}/settings/people`);
+  await admin.getByRole("button", { name: "Add people" }).click();
+  const dialog = admin.getByRole("dialog");
+  await dialog.getByRole("button", { name: "Invite one person" }).click();
+  await dialog.getByLabel("Role").selectOption(role);
+  await dialog.getByLabel("Their name").fill(who);
+  for (const item of work) await dialog.getByLabel(item, { exact: true }).check();
   await dialog.getByRole("button", { name: "Make the invitation" }).click();
   await expect(dialog.getByRole("heading", { name: `Invitation for ${who}` })).toBeVisible();
   const person = await newPerson(browser, who, `/join?code=${await codeOn(admin)}`);

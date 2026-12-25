@@ -62,6 +62,19 @@ try {
   check(after.seqs.length === 3 && after.seqs.every((seq, n) => seq === n + 1), "14. ledger numbers have no gaps");
 
   await signIn(one, tenant);
+  const made = (await one.query(`select public.create_issue(p_community => $1, p_title => 'Race report', p_description => '', p_client_id => gen_random_uuid(),
+      p_category => (select id from public.categories where community_id = $1 and default_assignee_id is null and not is_sensitive limit 1),
+      p_location => (select id from public.locations where community_id = $1 and kind = 'block' limit 1)) ->> 'id' as id`, [sky])).rows[0].id;
+  await one.query("commit");
+  const fresh = await ask("select id, jsonb_build_object('status', status, 'assignee_id', assignee_id, 'priority', priority) as seen from public.issues where id = $1", [made]);
+  const careful = "select public.assign_issue($1, $2, $3) as answer";
+  let refused;
+  await together({ who: admin, sql: careful, values: [fresh.id, plumber, fresh.seen] }, { who: manager, sql: careful, values: [fresh.id, electrician, fresh.seen] }).catch((error) => { refused = error.message; });
+  await two.query("rollback");
+  check(refused === "ILLEGAL_TRANSITION", "two managers saw the same version: the second is refused");
+  check((await ask("select assignee_id from public.issues where id = $1", [fresh.id])).assignee_id === plumber, "and the first choice stands");
+
+  await signIn(one, tenant);
   const pass = (await one.query("select public.create_guest_pass($1, 'Race guest', now(), now() + interval '1 hour') ->> 'id' as id", [sky])).rows[0].id;
   await one.query("commit");
   const gate = (await ask("select id from public.locations where community_id = $1 and is_gate limit 1", [sky])).id;

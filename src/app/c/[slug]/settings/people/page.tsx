@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { z } from "zod";
 import { LiveRefresh } from "@/components/live-refresh";
 import { getCategories, getPlaces } from "@/features/community/queries";
 import { PeopleScreen } from "@/features/members/components/people-screen";
@@ -8,16 +9,20 @@ import { requireMember } from "@/lib/session";
 
 export const metadata: Metadata = { title: t("nav.people") };
 
-export default async function PeoplePage({ params }: PageProps<"/c/[slug]/settings/people">) {
+export default async function PeoplePage({ params, searchParams }: PageProps<"/c/[slug]/settings/people">) {
   const { slug } = await params;
   const viewer = await requireMember(slug, "manager", "admin");
   const [{ members, invites }, places, categories] = await Promise.all([
     getPeople(viewer.community_id), getPlaces(viewer.community_id), getCategories(viewer.community_id),
   ]);
+  const member = z.uuid().optional().catch(undefined).parse((await searchParams).member);
   return (
     <>
-      <LiveRefresh filter={`community_id=eq.${viewer.community_id}`} everySeconds={60} />
+      <LiveRefresh watch={[{ table: "memberships", filter: `community_id=eq.${viewer.community_id}` }]} everySeconds={60} />
+      {/* The command box can open one person. The address holds an id, never a name. */}
       <PeopleScreen
+        key={member}
+        openMember={member}
         community={{ id: viewer.community_id, name: viewer.name, slug, type: viewer.type }}
         viewer={{ role: viewer.role, memberId: viewer.member_id }}
         members={members}

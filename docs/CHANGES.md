@@ -76,3 +76,17 @@ Security advisor after this phase: no errors. The first row above is now 39, for
 | 02, section 7 | `SUPABASE_SECRET_KEY` is now required. The app does not build without it. | Photo uploads are signed with it. |
 
 Security advisor after this phase: no errors. The count of functions is now 40, for `start_upload`. `list_issues` is not counted, because it runs with the rights of the person asking.
+
+## Phase 4
+
+| Document | Change | Why |
+| --- | --- | --- |
+| 04, section 6 | `transition_issue`, `assign_issue` and `set_priority` take one more optional value: the status, person and priority the screen was showing. If any of them has changed since, the answer is `ILLEGAL_TRANSITION`. | Without it, two managers assigning the same issue would both succeed, and the second would undo the first without knowing. The screen then says who changed what (05, section 6). |
+| 01, FR-13 | The app refuses "Mark fixed" with neither an after photo nor a reason for having none. The reason is added to the note as "No photo: ...". A photo from before a reopening does not count. | The database asks for a note only. The app's server checks the photo. |
+| 03, Reason dialog | Three one-tap notes for "Mark fixed": Repaired, Replaced a part, Cleaned. | Staff may prefer not to type. |
+| 03, Manager board | A reopened issue goes back to the New column, with its own label. Paused work comes last. | Someone has to decide about it again. |
+| 03, Manager board | Ctrl K works on every page for managers and admins. What is typed goes to a Server Action that only reads. | An address would put names and issue text in logs. |
+| 05, Jobs | Work given to a manager or admin is on their Board. Jobs is for staff. | Document 05 gives the Jobs page to staff only. |
+| 02, live updates | The connection also closes while the page is hidden, and the page loads again when it is shown. | It keeps the free plan's 200 connections for people who are looking. |
+
+Merging duplicates on the Board stays in Phase 7, and "Tell everyone" in Phase 11, as document 06 says.

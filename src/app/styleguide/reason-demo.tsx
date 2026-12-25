@@ -5,7 +5,7 @@ import { ReasonDialog, type ReasonKind } from "@/components/issue/reason-dialog"
 import { Button } from "@/components/ui/button";
 import { t } from "@/lib/i18n";
 
-const kinds: ReasonKind[] = ["decline", "hold", "resolve", "reopen"];
+const kinds: ReasonKind[] = ["decline", "hold", "resolve", "reopen", "appeal", "priority"];
 
 export function ReasonDemo() {
   const [last, setLast] = useState("");

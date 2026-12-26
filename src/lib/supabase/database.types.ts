@@ -1313,6 +1313,10 @@ export type Database = {
         Returns: Json
       }
       community_pulse: { Args: { p_community: string }; Returns: Json }
+      community_trends: {
+        Args: { p_community: string; p_days?: number }
+        Returns: Json
+      }
       create_community: {
         Args: {
           p_name: string
@@ -1396,6 +1400,14 @@ export type Database = {
           hash: string
           payload: string
           seq: number
+        }[]
+      }
+      ledger_roots: {
+        Args: never
+        Returns: {
+          as_of: string
+          event_count: number
+          root_hash: string
         }[]
       }
       list_issues: {

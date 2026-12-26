@@ -16,6 +16,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { COMMUNITY_TYPES, ISSUE_STATUSES, rolesFor } from "@/lib/domain";
 import { t } from "@/lib/i18n";
 import { readTheme, THEME_COOKIE } from "@/lib/theme";
+import { ElevationDemo, LedgerDemo } from "./open-record-demo";
 import { ReasonDemo } from "./reason-demo";
 
 export const metadata: Metadata = { title: t("styleguide.title"), robots: { index: false } };
@@ -47,7 +48,8 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-export default async function StyleguidePage() {
+export default async function StyleguidePage({ searchParams }: PageProps<"/styleguide">) {
+  const wake = (await searchParams).wake === "1";
   const theme = readTheme((await cookies()).get(THEME_COOKIE)?.value);
   return (
     <main className="mx-auto max-w-[1200px] px-4 py-8 md:px-6">
@@ -110,6 +112,14 @@ export default async function StyleguidePage() {
           ))}
           <StatusChip status="overdue" />
         </div>
+      </Section>
+
+      <Section title={t("styleguide.elevation")}>
+        <ElevationDemo wake={wake} />
+      </Section>
+
+      <Section title={t("styleguide.ledger")}>
+        <LedgerDemo />
       </Section>
 
       <Section title={t("styleguide.deadline")}>

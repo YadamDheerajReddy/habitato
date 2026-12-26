@@ -4,7 +4,7 @@ import { z } from "zod";
 import { fetchAll } from "@/lib/supabase/all";
 import { createClient } from "@/lib/supabase/server";
 import type { MyPlace } from "@/lib/session";
-import type { Filters } from "./schema";
+import type { Filters, IssueState } from "./schema";
 import { issueCode } from "./text";
 import { actionsFor, byUrgency, type Hat, type Move, type WorkIssue, type Worker } from "./work";
 
@@ -21,7 +21,7 @@ export const getCommunity = cache(async (id: string) => {
 });
 
 /** Row security picks the rows. Nothing here may be the only thing hiding an issue. */
-export async function listIssues(community: string, filters: Partial<Filters>, whose: "all" | "reported" | "supported" = "all") {
+export async function listIssues(community: string, filters: Omit<Partial<Filters>, "state"> & { state?: IssueState | "lit" }, whose: "all" | "reported" | "supported" = "all") {
   const supabase = await createClient();
   const [before, beforeId] = filters.after?.split("_") ?? [];
   const { data, error } = await supabase.rpc("list_issues", {

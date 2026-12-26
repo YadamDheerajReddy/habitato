@@ -293,3 +293,57 @@
   size: A4;
   margin: 0;
 }
+
+/* The Elevation's four movements (document 03, section 6). "Reduce motion" turns them into plain changes. */
+.window {
+  transition: fill 400ms ease-out;
+}
+/* Red alone is hard to see on Peacock, and some people cannot tell it from amber. The pale edge marks it as well. */
+.window-late {
+  fill: var(--late);
+  stroke: var(--peacock-foreground);
+  stroke-width: 1;
+}
+@keyframes window-warm {
+  from {
+    fill: var(--peacock-active);
+  }
+}
+@keyframes window-dim {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes window-tick {
+  0% {
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+@keyframes mark-in {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+.mark-in {
+  animation: mark-in 160ms ease-out both;
+}
+.window-new {
+  animation: window-warm 600ms ease-out both;
+}
+.window-wake {
+  animation: window-warm 300ms ease-out both;
+}
+.window-gone {
+  animation: window-dim 600ms ease-out both;
+}
+.window-tick {
+  animation: window-tick 900ms ease-out both;
+}

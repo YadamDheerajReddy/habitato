@@ -45,7 +45,7 @@ from unnest(array[
   format('add_comment(%L, ''hello'', false)', tests.id('open')), format('toggle_support(%L)', tests.id('open')),
   format('transition_issue(%L, ''acknowledged'', null)', tests.id('open')), format('verify_issue_ledger(%L)', tests.id('open')),
   format('ledger_payloads(%L)', tests.id('open')), format('community_pulse(%L)', tests.id('g')),
-  format('community_metrics(%L, 30)', tests.id('g')), format('find_similar(%L, ''Problem open'')', tests.id('g')),
+  format('community_metrics(%L, 30)', tests.id('g')), format('community_trends(%L, 30)', tests.id('g')), format('find_similar(%L, ''Problem open'')', tests.id('g')),
   format('assign_issue(%L, %L)', tests.id('open'), tests.id('staff')), format('set_priority(%L, ''low'', ''why'')', tests.id('open')),
   format('end_membership(%L, ''why'')', tests.id('m:resident')), format('update_member(%L, ''{}'')', tests.id('m:resident')),
   format('create_invite(%L)', tests.id('g')), format('post_announcement(%L, ''Hello'', ''World'')', tests.id('g'))]) as call;

@@ -16,7 +16,9 @@ export function entryText(entry: HistoryEntry): string {
   const data = details.parse(entry.data);
   switch (entry.type) {
     case "created": return t("history.created");
-    case "status_changed": return entry.to ? t(`history.status.${entry.to}`) : t("history.changed");
+    case "status_changed":
+      if (entry.to === "closed" && entry.label === "system") return t("history.closedItself");
+      return entry.to ? t(`history.status.${entry.to}`) : t("history.changed");
     case "assigned": return entry.assignee ? t("history.assigned", { name: entry.assignee }) : t("history.assignedSomeone");
     case "priority_changed": return data.to ? t("history.priority", { priority: t(`priority.${data.to as Enums<"issue_priority">}`) }) : t("history.changed");
     case "commented": return t("history.commented");

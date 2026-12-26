@@ -17,12 +17,14 @@ import type { WorkCard } from "@/features/issues/queries";
 import { columnOf, COLUMNS, dropOn, isOpen, type Column, type WorkAction } from "@/features/issues/work";
 import { t } from "@/lib/i18n";
 import { deadlineState, deadlineText, durationText } from "@/lib/time/deadline";
+import { useServerNow } from "@/lib/time/use-server-now";
 import { useReady } from "@/lib/use-ready";
 
 type Card = WorkCard & { place: string };
 type Props = { slug: string; community: string; cards: Card[]; now: string; tools: WorkTools; late: number; told: string | null; more: number | null };
 
-export function Board({ slug, community, cards, now, tools, late, told, more }: Props) {
+export function Board({ slug, community, cards, now: loadedAt, tools, late, told, more }: Props) {
+  const now = useServerNow(loadedAt).toISOString();
   // A guess only lasts until the server answers. Then the real card takes its place, moved or not.
   const [shown, guess] = useOptimistic(cards, (all, next: Guess) => all.map((card) => (card.id === next.id ? { ...card, ...next, actions: [] } : card)));
   const { run, dialog } = useWork({ tools, guess });

@@ -22,6 +22,7 @@ type AppShellProps = {
 /** Bottom bar on phones, icon rail on tablets, 232 px side menu on laptops. */
 export function AppShell({ communityName, base, meHref = "/me", viewer, others = [], tools, children }: AppShellProps) {
   const href = (item: NavKey) => (item === "me" ? meHref : `${base}${NAV_PATHS[item]}`);
+  const bottom = phoneMenu(viewer);
   return (
     <div className="min-h-dvh print:min-h-0 md:pl-[88px] lg:pl-[232px] print:pl-0!">
       <a
@@ -55,9 +56,10 @@ export function AppShell({ communityName, base, meHref = "/me", viewer, others =
         </span>
         <PlaceSwitch name={communityName} others={others} />
         {tools}
-        <span className="hidden gap-2 md:flex">
-          <NavLink item="inbox" href={href("inbox")} look="header" />
-          <NavLink item="me" href={href("me")} look="header" />
+        <span className="flex gap-2">
+          {/* The committee's phone menu has no room for the inbox, so the bell stays up here for them. */}
+          <span className={bottom.includes("inbox") ? "hidden md:block" : undefined}><NavLink item="inbox" href={href("inbox")} look="header" /></span>
+          <span className="hidden md:block"><NavLink item="me" href={href("me")} look="header" /></span>
         </span>
       </header>
 
@@ -69,7 +71,7 @@ export function AppShell({ communityName, base, meHref = "/me", viewer, others =
         aria-label={t("nav.label")}
         className="fixed inset-x-0 bottom-0 z-30 flex items-center border-t bg-card px-2 pb-[env(safe-area-inset-bottom)] md:hidden print:hidden"
       >
-        {phoneMenu(viewer).map((item) => (
+        {bottom.map((item) => (
           <NavLink key={item} item={item} href={href(item)} look={item === "report" ? "bottomReport" : "bottom"} />
         ))}
       </nav>

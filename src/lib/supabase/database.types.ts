@@ -1424,6 +1424,10 @@ export type Database = {
           visibility: Database["public"]["Enums"]["issue_visibility"]
         }[]
       }
+      mark_read: {
+        Args: { p_ids?: string[]; p_issue?: string; p_until?: string }
+        Returns: number
+      }
       merge_issue: { Args: { p_into: string; p_issue: string }; Returns: Json }
       my_places: {
         Args: never
@@ -1476,6 +1480,10 @@ export type Database = {
         Returns: Json
       }
       revoke_invite: { Args: { p_invite: string }; Returns: Json }
+      save_push: {
+        Args: { p_auth: string; p_endpoint: string; p_p256dh: string }
+        Returns: undefined
+      }
       set_priority: {
         Args: {
           p_issue: string
@@ -1527,9 +1535,20 @@ export type Database = {
           payload: Json
         }[]
       }
+      worker_drop_push: { Args: { p_id: string }; Returns: undefined }
       worker_finish_job: {
         Args: { p_error?: string; p_id: number }
         Returns: undefined
+      }
+      worker_push_targets: {
+        Args: { p_notifications: string[] }
+        Returns: {
+          auth: string
+          endpoint: string
+          notification_id: string
+          p256dh: string
+          subscription_id: string
+        }[]
       }
     }
     Enums: {

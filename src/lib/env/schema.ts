@@ -18,8 +18,8 @@ export const publicSchema = z.object({
       }),
   ),
   NEXT_PUBLIC_APP_URL: required(z.url()),
-  // Needed from Phase 5 (push). Make it required when push is built.
-  NEXT_PUBLIC_VAPID_PUBLIC_KEY: later(z.string().min(80)),
+  // Tells browsers which sender to accept pushes from.
+  NEXT_PUBLIC_VAPID_PUBLIC_KEY: required(z.string().min(80)),
 });
 
 export const serverSchema = publicSchema.extend({
@@ -30,9 +30,10 @@ export const serverSchema = publicSchema.extend({
   // Always optional: with no key, keyword rules answer instead (PRD, FR-06).
   GEMINI_API_KEY: later(z.string().min(20)),
   GEMINI_MODEL: later(z.string().min(3)),
-  // Needed from Phase 5 (push and the worker). Make them required then.
-  VAPID_PRIVATE_KEY: later(z.string().min(40)),
-  WORKER_SECRET: later(z.string().min(32)),
+  // Signs pushes. Made together with the public one.
+  VAPID_PRIVATE_KEY: required(z.string().min(40)),
+  // Shown by the database when it wakes the worker. The same value is in Supabase Vault.
+  WORKER_SECRET: required(z.string().min(32)),
   DEMO_MODE: z.preprocess(blankToUndefined, z.enum(["true", "false"]).default("false")),
 });
 

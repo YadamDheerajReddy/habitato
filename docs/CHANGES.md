@@ -90,3 +90,20 @@ Security advisor after this phase: no errors. The count of functions is now 40, 
 | 02, live updates | The connection also closes while the page is hidden, and the page loads again when it is shown. | It keeps the free plan's 200 connections for people who are looking. |
 
 Merging duplicates on the Board stays in Phase 7, and "Tell everyone" in Phase 11, as document 06 says.
+
+## Phase 5
+
+| Document | Change | Why |
+| --- | --- | --- |
+| 04, section 6 | Added `mark_read`. It takes some notifications, everything about one issue, or all that had arrived by a moment. | The Inbox has "mark as read", and nobody may edit a notification directly. News that arrives while the list is open stays unread. |
+| 04, section 5 | Added `save_push`, and took away direct writing to `push_subscriptions`. It accepts only the addresses of Google, Mozilla, Apple and Microsoft push services, keeps the newest ten devices of a person, and moves a shared phone to whoever signed in on it last. | Our server sends requests to these addresses, so an invented one could aim it anywhere. |
+| 04, section 7 | The worker gets two more functions: `worker_push_targets` and `worker_drop_push`. The first leaves out what was read, what is a day old, and what the person may no longer open. | The worker may not read tables. Losing access must stop pushes as well. |
+| 04, section 7 | `worker_claim_jobs` takes only pushes for now. | Work for Phase 7 is already waiting in the same queue, and would use up its five tries. |
+| 02, section 8 | Signing out also stops pushes on that device. | The next person may be someone else. |
+| 02, section 11 | The two VAPID keys and `WORKER_SECRET` are now required, and the build checks that the VAPID pair belongs together. `node scripts/make-keys.mjs` makes all three. | A mixed pair builds fine and then every push is refused. |
+| 05, section 3 | The reminder about a stay opens that person's details, where Extend and Move out are. | The Inbox shows plain lines, and both actions need a choice first. |
+| 05, section 2 | On phones, the committee gets the bell at the top. | Their bottom bar has no Inbox, and they are told about missed deadlines. |
+| 05, S-13 | The Inbox shows news from all of a person's communities. The issue code says which one. | Notifications belong to the person, so nothing is missed. |
+| 04, section 7 | An issue that closes itself records `after_hours: 72` in its history. | "The history says why" (06, Phase 5). |
+
+The Home Screen app needs a web manifest, so that part of Phase 11 is here already. Working offline is not.

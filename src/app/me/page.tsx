@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Toaster } from "@/components/ui/sonner";
 import { SignOutButton } from "@/features/auth/sign-out-button";
 import { photoLinks } from "@/features/community/queries";
+import { PushSettings } from "@/features/inbox/components/push-settings";
 import { ProfileForm } from "@/features/me/profile-form";
 import { t } from "@/lib/i18n";
 import { startPath } from "@/lib/paths";
@@ -53,6 +54,7 @@ export default async function MePage() {
           <Button variant="ghost" asChild><Link href="/new">{t("start.new")}</Link></Button>
         </div>
       </section>
+      <PushSettings />
       <section className="grid gap-3">
         <h2 className="type-section">{t("theme.label")}</h2>
         <ThemeSwitch initial={readTheme(store.get(THEME_COOKIE)?.value)} />

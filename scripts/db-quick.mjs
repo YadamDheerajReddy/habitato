@@ -37,7 +37,13 @@ const standIn = `
   create table cron.job (jobname text primary key, schedule text, command text);
   create function cron.schedule(n text, s text, c text) returns bigint language sql as $$
     insert into cron.job values (n, s, c) on conflict (jobname) do update set schedule = s, command = c returning 1::bigint $$;
-  create view vault.decrypted_secrets as select null::text as name, null::text as decrypted_secret where false;
+  create table vault.secrets (id uuid primary key default gen_random_uuid(), name text unique, secret text);
+  create view vault.decrypted_secrets as select id, name, secret as decrypted_secret from vault.secrets;
+  create function vault.create_secret(new_secret text, new_name text) returns uuid language sql as $$
+    insert into vault.secrets (secret, name) values (new_secret, new_name) returning id $$;
+  create table net.http_request_queue (id bigserial, url text, headers jsonb, body jsonb);
+  create function net.http_post(url text, body jsonb default '{}', params jsonb default '{}', headers jsonb default '{}', timeout_milliseconds integer default 5000) returns bigint language sql as $$
+    insert into net.http_request_queue (url, headers, body) values (url, headers, body) returning id $$;
 `;
 
 const started = Date.now();

@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { CircleCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { PushAsk } from "@/features/inbox/components/push-ask";
 import { t } from "@/lib/i18n";
 import type { PickedPhoto } from "./use-photos";
 
@@ -43,6 +44,7 @@ export function ReportSent({ sent, slug, photos, onRetry, onAgain }: Props) {
           </ul>
         </section>
       )}
+      <PushAsk />
       <div className="flex flex-wrap gap-2">
         <Button asChild><Link href={`/c/${slug}/issues/${sent.number}`}>{t("report.open")}</Link></Button>
         <Button variant="outline" onClick={onAgain}>{t("report.another")}</Button>

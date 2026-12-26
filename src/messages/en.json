@@ -3,7 +3,7 @@
     "name": "Habitato",
     "tagline": "The lights go out when the problem is solved.",
     "description": "Habitato tracks every complaint in your community in the open, from the first report to the resident saying it is fixed.",
-    "building": "We are still building this. You can set up a community, add people, report problems, and get them fixed. Alerts and automatic reminders come next.",
+    "building": "We are still building this. You can set up a community, add people, report problems, get them fixed, and hear about it on your phone. The picture of your buildings comes next.",
     "skip": "Skip to main content"
   },
   "status": {
@@ -791,7 +791,8 @@
       "declined": "Declined",
       "merged": "Joined with another issue",
       "withdrawn": "Withdrawn by the reporter"
-    }
+    },
+    "closedItself": "Closed by itself: nobody answered for 72 hours"
   },
   "work": {
     "actions": {
@@ -933,5 +934,39 @@
     "none": "Nothing found.",
     "failed": "We could not search. Try again.",
     "searching": "Searching"
+  },
+  "inbox": {
+    "none": "Nothing here yet.",
+    "noneBody": "When something changes on an issue you reported, support or work on, we tell you here.",
+    "end": "That is everything.",
+    "older": "Older",
+    "newest": "Back to the newest",
+    "readAll": "Mark all as read",
+    "new": "New:",
+    "oneUnread": "1 unread",
+    "unread": "{n} unread"
+  },
+  "push": {
+    "title": "Notifications",
+    "ask": "Want to know when this is fixed?",
+    "askBody": "We can send a notification to this phone when something changes.",
+    "yes": "Yes, tell me",
+    "notNow": "Not now",
+    "gotIt": "Got it",
+    "on": "Done. We will tell you here on this phone.",
+    "blocked": "Your browser is blocking notifications. You can change that any time: open Me to see how.",
+    "turnOn": "Turn on for this device",
+    "turnOff": "Turn off for this device",
+    "inboxStill": "Your inbox always has everything, with or without notifications.",
+    "state": {
+      "on": "This device gets a notification when something changes.",
+      "off": "This device gets no notifications.",
+      "blocked": "This browser is blocking notifications from Habitato. To allow them, open the browser's settings for this site, set Notifications to Allow, then load this page again.",
+      "none": "This browser cannot show notifications."
+    },
+    "installWhy": "On iPhone and iPad, notifications work once Habitato is on your Home Screen.",
+    "install1": "In Safari, tap Share.",
+    "install2": "Tap Add to Home Screen, then Add.",
+    "install3": "Open Habitato from the Home Screen, go to Me, and turn on notifications."
   }
 }

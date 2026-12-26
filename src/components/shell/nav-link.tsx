@@ -62,7 +62,7 @@ export function NavLink({ item, href, look }: { item: NavKey; href: string; look
     <Link href={href} aria-current={pathname === href ? "page" : undefined} className={looks[look]}>
       <span className="relative shrink-0">
         <Icon aria-hidden="true" className={look === "bottomReport" ? "size-6" : "size-5"} />
-        {item === "inbox" && <UnreadBadge className="absolute -top-2.5 left-2.5" />}
+        {item === "inbox" && <UnreadBadge className="absolute -top-1.5 left-2.5" />}
       </span>
       <span className={cn(iconOnly && "sr-only")}>{t(`nav.${item}`)}</span>
     </Link>

@@ -28,7 +28,7 @@ export function UnreadBadge({ className }: { className?: string }) {
   if (count === 0) return null;
   return (
     <>
-      <span aria-hidden="true" className={`flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-xs font-semibold text-primary-foreground tabular-nums ${className ?? ""}`}>{count > 99 ? "99+" : count}</span>
+      <span aria-hidden="true" className={`flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-xs leading-none font-semibold text-primary-foreground tabular-nums ${className ?? ""}`}>{count > 99 ? "99+" : count}</span>
       <span className="sr-only">{t(count === 1 ? "inbox.oneUnread" : "inbox.unread", { n: count })}</span>
     </>
   );

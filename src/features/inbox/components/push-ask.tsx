@@ -22,7 +22,7 @@ export function PushAsk() {
       {state === "install" ? <InstallSteps /> : <p className="text-muted-foreground">{t("push.askBody")}</p>}
       <FormError>{problem}</FormError>
       <div className="flex flex-wrap gap-2">
-        {state === "off" && <Button disabled={pending} onClick={() => { setTapped(true); turnOn(); }}>{t(pending ? "form.sending" : "push.yes")}</Button>}
+        {state === "off" && <Button variant="outline" disabled={pending} onClick={() => { setTapped(true); turnOn(); }}>{t(pending ? "form.sending" : "push.yes")}</Button>}
         <Button variant="ghost" disabled={pending} onClick={() => { rememberAsked(); setAsking(false); }}>{t(state === "install" ? "push.gotIt" : "push.notNow")}</Button>
       </div>
     </section>

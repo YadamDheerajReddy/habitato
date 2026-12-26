@@ -1,0 +1,32 @@
+name: Daily fingerprints
+
+# The database makes the day's fingerprints at midnight in India (18:30 UTC). This copies them to a
+# public file. The daily visit also keeps the free database from being paused.
+on:
+  schedule: [{ cron: "17 19 * * *" }]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: { group: fingerprints }
+
+jobs:
+  save:
+    name: Save the fingerprints
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env: { APP_URL: "https://habitato-three.vercel.app" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: node scripts/save-fingerprints.mjs
+      - run: |
+          git add ledger/fingerprints.csv
+          if git diff --cached --quiet; then echo "Nothing new today."; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Save the daily fingerprints"
+          # Someone may have pushed in the meantime.
+          for try in 1 2 3; do git pull --rebase origin main && git push origin HEAD:refs/heads/main && exit 0; sleep 5; done
+          exit 1

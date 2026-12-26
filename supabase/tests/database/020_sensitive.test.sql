@@ -11,7 +11,7 @@ select tests.root();
 create function tests.outlook() returns text language plpgsql as $$
 begin
   perform tests.login('g_admin');
-  return concat_ws(E'\n', public.community_pulse(tests.id('g')), public.community_metrics(tests.id('g'), 30),
+  return concat_ws(E'\n', public.community_pulse(tests.id('g')), public.community_metrics(tests.id('g'), 30), public.community_trends(tests.id('g'), 30),
     public.find_similar(tests.id('g'), 'Problem secret'), (select count(*) from public.issues), (select count(*) from public.issue_events),
     (select issue_seq from public.communities where id = tests.id('g')), (select count(*) from public.notifications));
 end $$;

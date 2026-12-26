@@ -109,3 +109,25 @@ Merging duplicates on the Board stays in Phase 7, and "Tell everyone" in Phase 1
 The Home Screen app needs a web manifest, so that part of Phase 11 is here already. Working offline is not.
 
 Security advisor after this phase: no errors. The count of functions is now 42, for `mark_read` and `save_push`.
+
+## Phase 6
+
+| Document | Change | Why |
+| --- | --- | --- |
+| 04, section 6 | `community_pulse` also gives `waiting` (marked as fixed, not agreed yet) and `fixed` (agreed in the last 7 days) for each block. A window stays lit while an issue waits. | Document 01 promises that "the window goes dark only when the resident agrees". The old count let it go dark when staff said so. |
+| 03, section 6 | Places outside every block, such as the gate, share one small building called Shared places. | Otherwise the picture would leave their issues out. |
+| 03, section 6 | "Windows show how many, not which home" is always on screen, with a key to the two colours, not in a tooltip. | Tooltips do not open on phones, and a newcomer needs the key at once. |
+| 03, section 6 | Red windows also have a pale edge. | Ember on Peacock is hard to see, and colour is never the only sign. |
+| 04, section 6 | `list_issues` knows the state `lit`, and the community's own id in place of a block means everything outside the blocks. | The list under the building shows what its windows show. |
+| 04, section 6 | Added `community_trends` (weeks, categories, overdue list) for Transparency. Private issues are counted, never named. | `community_metrics` holds only totals. |
+| 02, section 7 | `/api/ledger/root` gives the last 7 days, not only the latest, with no community name or id. It reads through `ledger_roots`, open to the server only. | A daily copy that was missed is made up the next day. A community finds its own fingerprint by its value. |
+| 05, section 8 | The browser also checks that each entry starts with the fingerprint before it. A history is intact only if the server and the browser agree. | Otherwise a removed entry would pass in the browser. |
+| 03, Transparency | CSV and print wait for the monthly report in a later phase. | FR-31 is there in document 06. |
+| 02, section 8 | Vercel skips a build when only `ledger/` changed. | The daily commit would otherwise publish the same site again every night. |
+
+Someone watching Home sees changes to private issues of others within 5 minutes, not at once: live messages go only to people who may open the issue.
+Verify finds a changed, swapped or missing entry in the middle of a history. Entries cut off at the very end pass Verify. They are found only by working out a night's fingerprint again and comparing it with the public copy, which no screen does yet.
+
+Reads that load a page are now tried again after a short failure. An unexpected database answer is logged as a code only. In two of the Phase 6 test runs one call to the database failed for a reason that was not logged then; two full runs since had none.
+
+Security check after Phase 6 (27 December 2026): the migration is on `habitato-dev` and the advisor reports no errors. 43 functions with their own checks are open to signed-in people, one more than before: `community_trends`. `ledger_roots` is open to the server only.

@@ -29,6 +29,8 @@ export default async function IssuesPage({ params, searchParams }: PageProps<"/c
   };
   // The command box can point at a floor, a flat or a gate, which the list of blocks leaves out.
   const inside = places.find((place) => place.id === filters.block && place.kind !== "block");
+  // The community's own id stands for everything outside its blocks, as on Home.
+  const shared = places.some((place) => place.parent_id === null && place.kind !== "block") ? [{ id: member.community_id, name: t("elevation.shared") }] : [];
   return (
     <div className="grid gap-6">
       <LiveRefresh everySeconds={300} watch={[{ table: "issues", filter: `community_id=eq.${member.community_id}` }]} />
@@ -37,14 +39,14 @@ export default async function IssuesPage({ params, searchParams }: PageProps<"/c
         <Button asChild variant="outline" className="md:hidden"><Link href={`/c/${slug}/mine`}>{t("nav.mine")}</Link></Button>
       </div>
       {/* The key empties the search box when the filters are cleared. */}
-      <IssueFilters key={filters.q} filters={filters} blocks={[...blocks.map(({ id, name }) => ({ id, name })), ...(inside ? [{ id: inside.id, name: inside.label }] : [])]}
+      <IssueFilters key={filters.q} filters={filters} blocks={[...blocks.map(({ id, name }) => ({ id, name })), ...shared, ...(inside ? [{ id: inside.id, name: inside.label }] : [])]}
         categories={categories.filter((category) => !category.is_sensitive).map(({ id, name }) => ({ id, name }))} />
       {issues.length > 0 ? (
         <IssueList issues={issues} next={next} slug={slug} prefix={community.prefix} categories={categories} places={places} nextHref={address} />
       ) : filters.after ? (
         <Message title={t("issues.end")} action={<Button asChild variant="outline"><Link href={address()}>{t("issues.newest")}</Link></Button>} className="mx-0" />
       ) : plain ? (
-        <Message title={t("issues.noneOpen", { place: block?.name ?? inside?.label ?? member.name })} body={t("issues.noneOpenBody")} className="mx-0"
+        <Message title={t("issues.noneOpen", { place: block?.name ?? inside?.label ?? shared.find((item) => item.id === filters.block)?.name ?? member.name })} body={t("issues.noneOpenBody")} className="mx-0"
           action={<Button asChild><Link href={`/c/${slug}/report`}>{t("report.title")}</Link></Button>} />
       ) : (
         <Message title={t("issues.noneMatch")} body={t("people.noneMatchBody")} className="mx-0" action={<Button asChild variant="outline"><Link href={`/c/${slug}/issues`}>{t("issues.clear")}</Link></Button>} />

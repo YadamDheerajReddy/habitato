@@ -95,5 +95,18 @@ for (const file of readdirSync(folder).sort()) {
     await db.exec("rollback").catch(() => {});
   }
 }
+if (seedToo && (!filters.length || filters.includes("ledger"))) {
+  // The browser's own check, on the exact text the database gives it, for every sample issue.
+  const { checkChain } = await import("../src/features/ledger/chain.ts");
+  const { rows } = await db.query("select issue_id, seq, private.event_payload(e) as payload, hash from public.issue_events e order by issue_id, seq");
+  const issues = [...Map.groupBy(rows, (row) => row.issue_id).values()];
+  const wrong = (await Promise.all(issues.map(checkChain))).filter((result) => result.firstBroken !== null).length;
+  if (wrong || issues.length < 100) failures.push(`browser check: ${wrong} of ${issues.length} sample histories did not verify`);
+  else passed++;
+  const long = issues.find((entries) => entries.length >= 3);
+  const changed = await checkChain(long.with(1, { ...long[1], payload: `${long[1].payload} ` }));
+  if (changed.firstBroken === 2) passed++;
+  else failures.push("browser check: a changed entry was not named");
+}
 console.log(`${passed} checks passed, ${failures.filter((line) => !line.startsWith("    ")).length} problems, ${((Date.now() - started) / 1000).toFixed(1)} s`);
 if (failures.length) { console.log(failures.join("\n")); process.exit(1); }

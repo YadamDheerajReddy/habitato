@@ -4,6 +4,7 @@ import { cookies, headers } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import type { MemberRole } from "@/lib/domain";
 import { insidePath, LAST_PLACE_COOKIE, loginPath } from "@/lib/paths";
+import { reason } from "@/lib/result";
 import { createClient } from "@/lib/supabase/server";
 
 export const getUserId = cache(async () => {
@@ -23,8 +24,9 @@ export async function requireUser() {
 export const myPlaces = cache(async () => {
   await requireUser();
   const supabase = await createClient();
-  const { data, error } = await supabase.rpc("my_places");
-  if (error) throw new Error("Could not read the list of communities");
+  // Sent as a read, so a short failure is tried again instead of replacing a working page with an error.
+  const { data, error } = await supabase.rpc("my_places", undefined, { get: true });
+  if (error) throw new Error(`Could not read the list of communities (${reason(error)})`);
   return data;
 });
 export type MyPlace = Awaited<ReturnType<typeof myPlaces>>[number];

@@ -14,7 +14,8 @@ import { PhotoGrid } from "@/features/issues/components/photo-grid";
 import { SupportButton } from "@/features/issues/components/support-button";
 import { Timeline } from "@/features/issues/components/timeline";
 import { getPlaces } from "@/features/community/queries";
-import { actorText } from "@/features/issues/history";
+import { actorText, entryText } from "@/features/issues/history";
+import { VerifyIssue } from "@/features/ledger/components/verify-issue";
 import { getCommunity, getFixMinutes, getIssue, getMoves, getWorkers, listIssues, managesIssues } from "@/features/issues/queries";
 import { issueCode } from "@/features/issues/text";
 import { actionsFor, isOpen, REOPEN_DAYS, type Hat } from "@/features/issues/work";
@@ -136,7 +137,9 @@ export default async function IssuePage({ params }: Props) {
             }))} />
         </section>
         <section className="grid gap-4" aria-labelledby="history">
-          <h2 id="history" className="type-section">{t("issue.history")}</h2>
+          <VerifyIssue issue={issue.id} code={code} lines={Object.fromEntries(history.map((entry) => [entry.seq, entryText(entry)]))}>
+            <h2 id="history" className="type-section">{t("issue.history")}</h2>
+          </VerifyIssue>
           <Timeline entries={history} type={member.type} zone={community.timezone} now={now} />
         </section>
       </article>

@@ -10,6 +10,9 @@ const known = [
   "INVALID_INPUT", "INVALID_CODE", "ALREADY_MEMBER", "LAST_ADMIN", "HANDOVER_REFUSED", "SLUG_TAKEN", "PLACE_IN_USE", "NAME_TAKEN",
 ] as const satisfies ErrorCode[];
 
+/** What went wrong, safe to log: a code and nothing else, because a message could repeat what someone typed. */
+export const reason = (error: { code?: string; details?: string | null }) => error.code || /\(([A-Z][A-Z0-9_]{2,})\)/.exec(error.details ?? "")?.[1] || "no code";
+
 /** Turns a database refusal into one of our codes. Anything unexpected becomes FAILED, with no detail shown. */
 export function failure(error: { message?: string; code?: string; details?: string | null }): Failure {
   const code = known.find((item) => item === error.message);
@@ -17,6 +20,7 @@ export function failure(error: { message?: string; code?: string; details?: stri
   if (error.code === "23505") return { ok: false, code: "NAME_TAKEN" };
   if (error.code === "23514" || error.code === "22P02") return { ok: false, code: "INVALID_INPUT" };
   if (error.code === "42501") return { ok: false, code: "FORBIDDEN" };
+  console.error("Unexpected database answer:", reason(error));
   return { ok: false, code: "FAILED" };
 }
 

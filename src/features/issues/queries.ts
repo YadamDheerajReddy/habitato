@@ -4,7 +4,7 @@ import { z } from "zod";
 import { fetchAll } from "@/lib/supabase/all";
 import { createClient } from "@/lib/supabase/server";
 import type { MyPlace } from "@/lib/session";
-import type { Filters } from "./schema";
+import type { Filters, IssueState } from "./schema";
 import { issueCode } from "./text";
 import { actionsFor, byUrgency, type Hat, type Move, type WorkIssue, type Worker } from "./work";
 
@@ -21,13 +21,14 @@ export const getCommunity = cache(async (id: string) => {
 });
 
 /** Row security picks the rows. Nothing here may be the only thing hiding an issue. */
-export async function listIssues(community: string, filters: Partial<Filters>, whose: "all" | "reported" | "supported" = "all") {
+export async function listIssues(community: string, filters: Omit<Partial<Filters>, "state"> & { state?: IssueState | "lit" }, whose: "all" | "reported" | "supported" = "all") {
   const supabase = await createClient();
   const [before, beforeId] = filters.after?.split("_") ?? [];
   const { data, error } = await supabase.rpc("list_issues", {
     p_community: community, p_state: filters.state ?? "all", p_whose: whose, p_block: filters.block, p_category: filters.category,
     p_search: filters.q || undefined, p_before: before, p_before_id: beforeId, p_limit: PAGE + 1,
-  });
+    // Reads are tried again after a short failure. What someone searches for must not be in an address, so that is sent the other way.
+  }, { get: !filters.q });
   if (error) throw new Error("Could not read the issues");
   const issues = data.slice(0, PAGE);
   const last = issues.at(-1);

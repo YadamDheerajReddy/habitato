@@ -3,7 +3,7 @@
 A complaint platform for gated communities and hostels. Every issue has a public deadline, a named owner,
 a history that cannot be quietly edited, and an ending that the person who reported it gets to confirm.
 
-**Status:** Phase 6 of 12. A community can be set up, people can report problems, and staff and managers can fix them, live on every screen. Late work is chased automatically, in the inbox and by push. The picture of the buildings comes next.
+**Status:** Phase 6 of 12. A community can be set up, people can report problems, and staff and managers can fix them, live on every screen. Late work is chased automatically, in the inbox and by push. The building on Home shows every open issue as a lit window, and anyone can check that a history was not changed.
 
 The full specification is in [docs/](docs/). Build rules are in [AGENTS.md](AGENTS.md).
 

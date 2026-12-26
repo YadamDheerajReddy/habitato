@@ -9,7 +9,7 @@ import { metricsSchema, pulseSchema, shapeSchema, trendsSchema } from "./schema"
 export async function getPulse(community: string, places: Place[]): Promise<LitBlock[]> {
   const supabase = await createClient();
   const [pulse, shapes] = await Promise.all([
-    supabase.rpc("community_pulse", { p_community: community }),
+    supabase.rpc("community_pulse", { p_community: community }, { get: true }),
     supabase.from("locations").select("id, map_shape").eq("community_id", community).eq("kind", "block"),
   ]);
   if (pulse.error || shapes.error) throw new Error("Could not read the building");
@@ -25,8 +25,8 @@ export async function getPulse(community: string, places: Place[]): Promise<LitB
 export async function getTransparency(community: string, days: number) {
   const supabase = await createClient();
   const [metrics, trends, anchor] = await Promise.all([
-    supabase.rpc("community_metrics", { p_community: community, p_days: days }),
-    supabase.rpc("community_trends", { p_community: community, p_days: days }),
+    supabase.rpc("community_metrics", { p_community: community, p_days: days }, { get: true }),
+    supabase.rpc("community_trends", { p_community: community, p_days: days }, { get: true }),
     supabase.from("ledger_anchors").select("as_of, root_hash, event_count").eq("community_id", community).order("as_of", { ascending: false }).limit(1).maybeSingle(),
   ]);
   if (metrics.error || trends.error || anchor.error) throw new Error("Could not read the numbers");

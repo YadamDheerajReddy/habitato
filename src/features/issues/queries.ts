@@ -27,7 +27,8 @@ export async function listIssues(community: string, filters: Omit<Partial<Filter
   const { data, error } = await supabase.rpc("list_issues", {
     p_community: community, p_state: filters.state ?? "all", p_whose: whose, p_block: filters.block, p_category: filters.category,
     p_search: filters.q || undefined, p_before: before, p_before_id: beforeId, p_limit: PAGE + 1,
-  });
+    // Reads are tried again after a short failure. What someone searches for must not be in an address, so that is sent the other way.
+  }, { get: !filters.q });
   if (error) throw new Error("Could not read the issues");
   const issues = data.slice(0, PAGE);
   const last = issues.at(-1);

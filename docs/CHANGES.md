@@ -126,4 +126,4 @@ Security advisor after this phase: no errors. The count of functions is now 42, 
 | 02, section 8 | Vercel skips a build when only `ledger/` changed. | The daily commit would otherwise publish the same site again every night. |
 
 Someone watching Home sees changes to private issues of others within 5 minutes, not at once: live messages go only to people who may open the issue.
-Verify finds a changed, swapped or missing entry in the middle of a history. Entries cut off at the very end are found by comparing the daily fingerprints.
+Verify finds a changed, swapped or missing entry in the middle of a history. Entries cut off at the very end pass Verify. They are found only by working out a night's fingerprint again and comparing it with the public copy, which no screen does yet.

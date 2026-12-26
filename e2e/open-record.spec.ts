@@ -45,6 +45,7 @@ test("a block and the list work by keyboard", async ({ page }) => {
   await expect(cedar).toHaveAttribute("aria-pressed", "false");
   await page.getByRole("button", { name: "List", exact: true }).press("Enter");
   await expect(page.getByRole("row", { name: /^Cedar 4 1 1 72$/ })).toBeVisible();
+  expect(await page.getByRole("table").first().evaluate((table) => table.parentElement!.scrollWidth - table.parentElement!.clientWidth)).toBeLessThanOrEqual(0);
 });
 
 test("Verify, the maths, a damaged history, and a copy to tamper with", async ({ page }) => {

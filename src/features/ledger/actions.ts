@@ -11,8 +11,8 @@ const serverCheck = z.object({ first_broken: z.int().nullable(), intact: z.boole
 export async function readLedger(input: { issue: string }) {
   return act(z.object({ issue: z.uuid() }), input, async ({ issue }, supabase) => {
     // The entries first: one added in between can then only make the server count more, never fewer.
-    const entries = await fetchAll((from, to) => supabase.rpc("ledger_payloads", { p_issue: issue }).order("seq").range(from, to)).catch(() => null);
-    const { data, error } = await supabase.rpc("verify_issue_ledger", { p_issue: issue });
+    const entries = await fetchAll((from, to) => supabase.rpc("ledger_payloads", { p_issue: issue }, { get: true }).order("seq").range(from, to)).catch(() => null);
+    const { data, error } = await supabase.rpc("verify_issue_ledger", { p_issue: issue }, { get: true });
     if (error) return failure(error);
     if (!entries) return { ok: false, code: "FAILED" };
     const { intact, first_broken } = serverCheck.parse(data);

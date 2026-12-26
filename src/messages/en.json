@@ -1047,7 +1047,7 @@
     "coverHint": "To hide the change you would need a new fingerprint for this entry.",
     "cover": "Make a new fingerprint for entry {n}",
     "covered": "The copy fits together again, after every later entry was redone.",
-    "coveredBody": "It would still be noticed. The last fingerprint is different now, and the one from each night is kept in public, where nobody here can change it.",
+    "coveredBody": "It could still be found out. The last fingerprint is different now, so it no longer fits the code that was made public that night.",
     "startAgain": "Start again"
   },
   "transparency": {
@@ -1088,7 +1088,7 @@
     "onePrivate": "1 of them is private, so only its number is shown.",
     "private": "{n} of them are private, so only their number is shown.",
     "fingerprint": "Daily fingerprint",
-    "fingerprintBody": "Each night, one short code is made from the whole history of this community and saved in public. It says nothing about any issue. If anyone rewrote the past, even with full access to our database, the codes would no longer agree.",
+    "fingerprintBody": "Each night, one short code is made from the whole history of this community and saved in public. It says nothing about any issue. If anyone rewrote the past, even with full access to our database, working the code out again would no longer give the public one.",
     "fingerprintDay": "{date}, covering {n} entries",
     "compare": "Compare with the public copy",
     "noFingerprint": "The first one is made tonight, a little after midnight."

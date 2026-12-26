@@ -15,7 +15,7 @@ export type LitBlock = {
 export type ElevationView = "picture" | "list";
 
 const facts = (block: LitBlock) => [
-  block.open === 0 && block.waiting === 0 ? t("elevation.noneOpen") : t("elevation.open", { n: block.open }),
+  ...(block.open ? [t("elevation.open", { n: block.open })] : block.waiting ? [] : [t("elevation.noneOpen")]),
   ...(block.overdue ? [t("elevation.overdue", { n: block.overdue })] : []),
   ...(block.waiting ? [t("elevation.waiting", { n: block.waiting })] : []),
 ];
@@ -136,7 +136,7 @@ export function Elevation({ blocks, picked, onPick, view, onView, wake = false, 
           <table className="w-full text-left text-sm">
             <caption className="sr-only">{t("elevation.table")}</caption>
             <thead className="border-b text-muted-foreground">
-              <tr>{(["place", "openHead", "overdueHead", "waitingHead", "healthHead"] as const).map((head) => <th key={head} scope="col" className="px-3 py-2 font-semibold first:pl-4">{t(`elevation.${head}`)}</th>)}</tr>
+              <tr>{(["place", "openHead", "overdueHead", "waitingHead", "healthHead"] as const).map((head) => <th key={head} scope="col" className="px-1.5 py-2 align-bottom font-semibold first:pl-4 last:pr-3 sm:px-3">{t(`elevation.${head}`)}</th>)}</tr>
             </thead>
             <tbody className="divide-y tabular-nums">
               {blocks.map((block) => (
@@ -145,10 +145,10 @@ export function Elevation({ blocks, picked, onPick, view, onView, wake = false, 
                     <button type="button" aria-pressed={picked === block.id} onClick={() => onPick(picked === block.id ? null : block.id)}
                       className="min-h-11 cursor-pointer px-3 text-left font-semibold text-ring underline underline-offset-4">{block.name}</button>
                   </th>
-                  <td className="px-3">{block.open}</td>
-                  <td className={cn("px-3", block.overdue > 0 && "font-semibold text-late")}>{block.overdue}</td>
-                  <td className="px-3">{block.waiting}</td>
-                  <td className="px-3">{block.health}</td>
+                  <td className="px-1.5 sm:px-3">{block.open}</td>
+                  <td className={cn("px-1.5 sm:px-3", block.overdue > 0 && "font-semibold text-late")}>{block.overdue}</td>
+                  <td className="px-1.5 sm:px-3">{block.waiting}</td>
+                  <td className="px-1.5 sm:px-3">{block.health}</td>
                 </tr>
               ))}
             </tbody>

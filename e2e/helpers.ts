@@ -48,9 +48,14 @@ export async function look(page: Page, name: string) {
     await page.evaluate((value) => { document.documentElement.classList.remove("light", "dark"); document.documentElement.classList.add(value); }, theme);
     // Checked when it stands still. Half-faded text has no true contrast.
     await expect.poll(() => page.evaluate(() => document.getAnimations().filter((item) => item.playState === "running" && item.effect?.getTiming().iterations !== Infinity).length)).toBe(0);
-    // The title arrives just after the page itself, and again when a live page refreshes. A page that never gets one fails here.
+    // The title arrives just after the page itself. A page that never gets one fails here.
     await expect(page).toHaveTitle(/\S/);
-    const { violations } = await new AxeBuilder({ page }).analyze();
+    let { violations } = await new AxeBuilder({ page }).analyze();
+    // Next.js swaps the title for a few milliseconds when a live page refreshes. It must be back within a second, and then everything is checked again.
+    if (violations.some((v) => v.id === "document-title")) {
+      await expect(page).toHaveTitle(/\S/, { timeout: 1000 });
+      ({ violations } = await new AxeBuilder({ page }).analyze());
+    }
     expect.soft(violations.map((v) => `${name} ${theme} ${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect.soft(overflow, `${name} is too wide`).toBeLessThanOrEqual(0);

@@ -88,6 +88,13 @@ jobs:
       - run: npm run check:bundle
       - run: npm run test:e2e -- --project=${{ matrix.screen }}
         env: { E2E_DATABASE: "1" }
+      # What the database's own side saw. Everyone in this database is invented.
+      - name: Keep the gateway's log
+        if: failure()
+        run: |
+          mkdir -p test-results/services
+          docker ps -a --format '{{.Names}} {{.Status}}'
+          for name in $(docker ps -a --format '{{.Names}}' | grep -E 'kong|rest|pooler'); do docker logs --timestamps "$name" > "test-results/services/$name.log" 2>&1; done
       - uses: actions/upload-artifact@v4
         if: failure()
         with: { name: "playwright-traces-${{ matrix.screen }}", path: test-results }

@@ -107,3 +107,5 @@ Merging duplicates on the Board stays in Phase 7, and "Tell everyone" in Phase 1
 | 04, section 7 | An issue that closes itself records `after_hours: 72` in its history. | "The history says why" (06, Phase 5). |
 
 The Home Screen app needs a web manifest, so that part of Phase 11 is here already. Working offline is not.
+
+Security advisor after this phase: no errors. The count of functions is now 42, for `mark_read` and `save_push`.

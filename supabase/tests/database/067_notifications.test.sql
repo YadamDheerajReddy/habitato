@@ -59,18 +59,21 @@ select is((select status::text from public.memberships where id = tests.id('m:te
 -- Reading the inbox.
 create function pg_temp.unread() returns bigint language sql as $$ select count(*) from public.notifications where read_at is null $$;
 select tests.login('manager');
-create temp table mine as select pg_temp.unread() as n, (select id from public.notifications order by id limit 1) as one;
+create temp table mine as select pg_temp.unread() as n, (select id from public.notifications order by id limit 1) as one, (select id from public.notifications order by id desc limit 1) as unread;
 grant select on mine to authenticated;
 select is(public.mark_read(p_ids => array[(select one from mine)]), 1, 'one is marked as read');
 select is(public.mark_read(p_ids => array[(select one from mine)]), 0, 'and only once');
 select is(pg_temp.unread(), (select n - 1 from mine), 'the count goes down by one');
 select tests.login('manager2');
-select is(public.mark_read(p_ids => array[(select one from mine)]), 0, 'nobody can mark another person''s');
+select is(public.mark_read(p_ids => array[(select unread from mine)]), 0, 'nobody can mark another person''s');
 select ok(public.mark_read(p_issue => tests.id('late')) >= 3, 'opening an issue reads everything about it');
 select is((select count(*) from public.notifications where issue_id = tests.id('late') and read_at is null), 0::bigint, 'and leaves nothing unread there');
 select is(public.mark_read(p_until => now() - interval '1 day'), 0, 'what arrived after the list was drawn stays unread');
 select ok(public.mark_read(p_until => now() + interval '10 days') > 0, 'marking the whole list works');
 select is(pg_temp.unread(), 0::bigint, 'and empties the count');
+select tests.login('manager');
+select is(pg_temp.unread(), (select n - 1 from mine), 'while the other manager''s stay as they were');
+select tests.login('manager2');
 select is(tests.try('select public.mark_read()'), 'INVALID_INPUT', 'saying nothing marks nothing');
 select is(tests.try('update public.notifications set title = ''x''') like 'permission denied%', true, 'and nobody edits a notification');
 
@@ -101,7 +104,7 @@ select tests.root();
 delete from private.jobs;
 delete from public.push_subscriptions;
 delete from public.notifications;
-select tests.login('neighbour'); select pg_temp.push('https://web.push.apple.com/n1'); select pg_temp.push('https://web.push.apple.com/n2');
+select tests.login('neighbour'); select pg_temp.push('https://web.push.apple.com/n1') = 'ok' and pg_temp.push('https://web.push.apple.com/n2') = 'ok' as saved;
 select tests.login('neighbour'); select tests.report('drip', 'g', 'plumbing', 'C403', 'private');
 select tests.login('manager'); select public.assign_issue(tests.id('drip'), tests.id('staff'));
 select tests.root();

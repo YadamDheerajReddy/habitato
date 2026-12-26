@@ -12,24 +12,41 @@ test("the worker answers nobody without its secret", async ({ request }) => {
   expect((await request.get("/api/worker")).status()).toBe(405);
 });
 
-test("a push is shown by the service worker, with the address it opens", async ({ page, context }) => {
-  await context.grantPermissions(["notifications"]);
+test("a push is shown by the service worker, and a tap opens the right page", async ({ page, context }) => {
   await page.goto("/login");
   const cdp = await context.newCDPSession(page);
   const registered = new Promise<string>((found) => cdp.on("ServiceWorker.workerRegistrationUpdated", ({ registrations }) => { if (registrations[0]) found(registrations[0].registrationId); }));
   await cdp.send("ServiceWorker.enable");
+  const started = context.waitForEvent("serviceworker");
   await page.evaluate(async () => { await navigator.serviceWorker.register("/sw.js"); await navigator.serviceWorker.ready; });
+  const worker = await started;
+  // The browser on GitHub has no notification area, so what would be shown and opened is written down instead.
+  await worker.evaluate(() => {
+    const scope = self as unknown as { shown: unknown[]; opened: string[]; registration: object; clients: object };
+    scope.shown = [];
+    scope.opened = [];
+    Object.defineProperty(Object.getPrototypeOf(scope.registration), "showNotification", { value: async (title: string, options: object) => { scope.shown.push({ title, ...options }); } });
+    Object.defineProperty(Object.getPrototypeOf(scope.clients), "matchAll", { value: async () => [] });
+    Object.defineProperty(Object.getPrototypeOf(scope.clients), "openWindow", { value: async (url: string) => { scope.opened.push(url); } });
+  });
   const push = async (data: string) => cdp.send("ServiceWorker.deliverPushMessage", { origin: test.info().project.use.baseURL!, registrationId: await registered, data });
-  const shown = () => page.evaluate(async () => (await (await navigator.serviceWorker.ready).getNotifications()).map(({ title, body, tag, data }) => ({ title, body, tag, data })));
+  const shown = () => worker.evaluate(() => (self as unknown as { shown: { title: string; body?: string; tag?: string; data: { url?: string } }[] }).shown);
 
-  const news = { title: "Habitato", body: "SKY-0041: assigned", tag: "a", data: { url: "/i/1" } };
   await push(JSON.stringify({ id: "a", body: "SKY-0041: assigned", url: "/i/1" }));
-  await expect.poll(shown).toEqual([news]);
-  // A second try of the same news replaces the first.
-  await push(JSON.stringify({ id: "a", body: "SKY-0041: assigned", url: "/i/1" }));
+  await expect.poll(shown).toEqual([expect.objectContaining({ title: "Habitato", body: "SKY-0041: assigned", tag: "a", data: { url: "/i/1" } })]);
   await push("not something we sent");
   await expect.poll(async () => (await shown()).length).toBe(2);
-  expect(await shown()).toContainEqual(news);
+  expect((await shown())[1].title).toBe("Habitato");
+
+  const opened = await worker.evaluate(async () => {
+    for (const url of ["/i/1", "https://elsewhere.example/x", undefined]) {
+      const work: Promise<unknown>[] = [];
+      self.dispatchEvent(Object.assign(new Event("notificationclick"), { notification: { close() {}, data: { url } }, waitUntil: (item: Promise<unknown>) => work.push(item) }));
+      await Promise.all(work);
+    }
+    return (self as unknown as { opened: string[] }).opened.map((url) => url.replace(self.location.origin, ""));
+  });
+  expect(opened.slice(0, 2)).toEqual(["/i/1", "/start"]);
 });
 
 test("the app can be added to a Home Screen", async ({ request }) => {

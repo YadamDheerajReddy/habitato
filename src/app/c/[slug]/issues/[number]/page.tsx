@@ -19,6 +19,8 @@ import { getCommunity, getFixMinutes, getIssue, getMoves, getWorkers, listIssues
 import { issueCode } from "@/features/issues/text";
 import { actionsFor, isOpen, REOPEN_DAYS, type Hat } from "@/features/issues/work";
 import { t } from "@/lib/i18n";
+import { SeenIssue } from "@/features/inbox/components/seen";
+import { countUnread } from "@/features/inbox/queries";
 import { requireMember, requireUser } from "@/lib/session";
 import { fullWhen, whenText } from "@/lib/time/when";
 
@@ -46,6 +48,7 @@ export default async function IssuePage({ params }: Props) {
   ]);
   if (!found) notFound();
   const { issue, history, photos, owner, isMine, supported, mergedInto, comments, rating, me, appealed } = found;
+  const unread = await countUnread(issue.id);
   const now = new Date();
   const code = issueCode(community.prefix, issue.number);
   const open = isOpen(issue.status);
@@ -76,6 +79,7 @@ export default async function IssuePage({ params }: Props) {
       <LiveRefresh everySeconds={300} watch={[
         { table: "issues", filter: `id=eq.${issue.id}` }, { table: "issue_events", filter: `issue_id=eq.${issue.id}` }, { table: "comments", filter: `issue_id=eq.${issue.id}` },
       ]} />
+      <SeenIssue issue={issue.id} unread={unread} />
       <article className="grid min-w-0 content-start gap-8">
         <header className="grid justify-items-start gap-2">
           <BackLink href={`/c/${slug}/issues`}>{t("nav.issues")}</BackLink>

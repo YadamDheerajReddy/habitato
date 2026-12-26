@@ -3,7 +3,7 @@
 A complaint platform for gated communities and hostels. Every issue has a public deadline, a named owner,
 a history that cannot be quietly edited, and an ending that the person who reported it gets to confirm.
 
-**Status:** Phase 4 of 12. A community can be set up, people can report problems, and staff and managers can fix them, live on every screen. Automatic alerts come next.
+**Status:** Phase 5 of 12. A community can be set up, people can report problems, and staff and managers can fix them, live on every screen. Late work is chased automatically, in the inbox and by push. The picture of the buildings comes next.
 
 The full specification is in [docs/](docs/). Build rules are in [AGENTS.md](AGENTS.md).
 
@@ -12,7 +12,7 @@ The full specification is in [docs/](docs/). Build rules are in [AGENTS.md](AGEN
 You need Node 22.12 or newer, the Supabase CLI and a free Supabase project.
 
 1. `npm install`
-2. Copy `.env.example` to `.env.local` and fill in the three settings under "Needed now".
+2. Copy `.env.example` to `.env.local` and fill in the settings under "Needed now". Then run `node scripts/make-keys.mjs` for the notification keys.
 3. `supabase login`, then `supabase link`, then `supabase db push`
 4. `npm run dev`, then open http://localhost:3000/styleguide
 

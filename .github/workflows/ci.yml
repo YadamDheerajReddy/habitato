@@ -18,6 +18,8 @@ env:
   NEXT_PUBLIC_APP_URL: http://localhost:3100
   SUPABASE_SECRET_KEY: ci-placeholder-not-a-real-key
   SUPABASE_CLI: 2.109.1
+  # The usual source limits downloads, and GitHub's shared machines reach that limit.
+  SUPABASE_INTERNAL_IMAGE_REGISTRY: ghcr.io
 
 jobs:
   code:
@@ -28,6 +30,8 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 24, cache: npm }
       - run: npm ci
+      # Fresh push keys for every run, so none is ever stored in the repository.
+      - run: node scripts/make-keys.mjs --print >> "$GITHUB_ENV"
       - run: npm run typecheck
       - run: npm run lint
       - run: npm run test
@@ -71,6 +75,7 @@ jobs:
       - uses: supabase/setup-cli@v1
         with: { version: "${{ env.SUPABASE_CLI }}" }
       - run: npm ci
+      - run: node scripts/make-keys.mjs --print >> "$GITHUB_ENV"
       - run: npx playwright install --with-deps chromium
       - name: Start a local Supabase
         run: |
@@ -98,6 +103,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 24, cache: npm }
       - run: npm ci
+      - run: node scripts/make-keys.mjs --print >> "$GITHUB_ENV"
       - run: npm run build
       - run: npx --yes @lhci/cli@0.18.0 autorun
 

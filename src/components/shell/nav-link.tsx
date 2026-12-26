@@ -23,6 +23,7 @@ import {
 import { cn } from "cn";
 import { t } from "@/lib/i18n";
 import type { NavKey } from "./navigation";
+import { UnreadBadge } from "./unread";
 
 const icons: Record<NavKey, LucideIcon> = {
   home: Home,
@@ -59,7 +60,10 @@ export function NavLink({ item, href, look }: { item: NavKey; href: string; look
   const iconOnly = look === "bottomReport" || look === "header";
   return (
     <Link href={href} aria-current={pathname === href ? "page" : undefined} className={looks[look]}>
-      <Icon aria-hidden="true" className={cn("shrink-0", look === "bottomReport" ? "size-6" : "size-5")} />
+      <span className="relative shrink-0">
+        <Icon aria-hidden="true" className={look === "bottomReport" ? "size-6" : "size-5"} />
+        {item === "inbox" && <UnreadBadge className="absolute -top-1.5 left-2.5" />}
+      </span>
       <span className={cn(iconOnly && "sr-only")}>{t(`nav.${item}`)}</span>
     </Link>
   );

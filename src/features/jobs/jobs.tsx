@@ -12,13 +12,15 @@ import type { WorkTools } from "@/features/issues/components/work-dialogs";
 import type { WorkCard } from "@/features/issues/queries";
 import { t } from "@/lib/i18n";
 import { deadlineState, deadlineText } from "@/lib/time/deadline";
+import { useServerNow } from "@/lib/time/use-server-now";
 import { useReady } from "@/lib/use-ready";
 import { JobsIntro } from "./intro";
 
 type Job = WorkCard & { place: string; due: string };
 
 /** One job at a time, in large type: where, what, by when, and one big button. */
-export function Jobs({ slug, jobs, now, tools }: { slug: string; jobs: Job[]; now: string; tools: WorkTools }) {
+export function Jobs({ slug, jobs, now: loadedAt, tools }: { slug: string; jobs: Job[]; now: string; tools: WorkTools }) {
+  const now = useServerNow(loadedAt);
   const [shown, guess] = useOptimistic(jobs, (all, next: Guess) => all.map((job) => (job.id === next.id ? { ...job, ...next, actions: [] } : job)));
   const { run, pending, dialog } = useWork({ tools, guess, camera: true });
   const [picked, setPicked] = useState<string>();
@@ -29,7 +31,7 @@ export function Jobs({ slug, jobs, now, tools }: { slug: string; jobs: Job[]; no
   const current = todo.find((job) => job.id === picked) ?? todo.find((job) => job.status === "in_progress") ?? todo[0];
   const rest = todo.filter((job) => job !== current);
   const main = current?.actions.find((action) => action === "start" || action === "resume" || action === "resolve");
-  const state = (job: Job) => deadlineState({ startedAt: new Date(job.startedAt), dueAt: new Date(job.dueAt), now: new Date(now), heldSince: job.heldSince ? new Date(job.heldSince) : null });
+  const state = (job: Job) => deadlineState({ startedAt: new Date(job.startedAt), dueAt: new Date(job.dueAt), now, heldSince: job.heldSince ? new Date(job.heldSince) : null });
   return (
     <div className="grid max-w-2xl gap-6">
       <h1 className="type-title">{t("jobs.title")}</h1>

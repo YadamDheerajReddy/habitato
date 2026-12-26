@@ -1,10 +1,13 @@
+"use client";
+
 import { cn } from "cn";
 import { t } from "@/lib/i18n";
 import { deadlineState, deadlineText, type DeadlineInput } from "@/lib/time/deadline";
+import { useServerNow } from "@/lib/time/use-server-now";
 
-/** The bar is decoration; the words beside it carry the meaning. */
-export function DeadlineBar({ label, className, ...input }: DeadlineInput & { label?: string; className?: string }) {
-  const state = deadlineState(input);
+/** The bar is decoration; the words beside it carry the meaning. It counts down from the server's time. */
+export function DeadlineBar({ label, className, now, ...input }: DeadlineInput & { label?: string; className?: string }) {
+  const state = deadlineState({ ...input, now: useServerNow(now.toISOString()) });
   const late = state.kind === "late";
   return (
     <div className={className}>

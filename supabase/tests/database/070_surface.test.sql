@@ -14,9 +14,9 @@ select is(pg_temp.callable('anon', 'private'), '{}', 'and nothing private');
 select is(pg_temp.callable('authenticated', 'public'), array['add_attachment', 'add_blocks', 'add_comment', 'admit_guest', 'assign_issue', 'cancel_guest_pass',
   'check_guest_pass', 'community_metrics', 'community_pulse', 'create_community', 'create_guest_pass', 'create_invite', 'create_issue',
   'decide_disclosure', 'decide_request', 'demo_fast_forward', 'disclosed_name', 'end_membership', 'find_similar', 'get_my_pass', 'guest_pass_view',
-  'import_invites', 'ledger_payloads', 'list_issues', 'merge_issue', 'my_places', 'ping', 'post_announcement', 'preview_invite', 'rate_issue', 'redeem_invite', 'refuse_guest',
-  'remove_place', 'request_disclosure', 'revoke_invite', 'set_priority', 'set_up_community', 'start_upload', 'toggle_support', 'transition_issue', 'update_member', 'verify_issue_ledger'], 'signed in, exactly these');
-select is(pg_temp.callable('service_role', 'public'), array['worker_claim_jobs', 'worker_finish_job'], 'the worker gets its two');
+  'import_invites', 'ledger_payloads', 'list_issues', 'mark_read', 'merge_issue', 'my_places', 'ping', 'post_announcement', 'preview_invite', 'rate_issue', 'redeem_invite', 'refuse_guest',
+  'remove_place', 'request_disclosure', 'revoke_invite', 'save_push', 'set_priority', 'set_up_community', 'start_upload', 'toggle_support', 'transition_issue', 'update_member', 'verify_issue_ledger'], 'signed in, exactly these');
+select is(pg_temp.callable('service_role', 'public'), array['worker_claim_jobs', 'worker_drop_push', 'worker_finish_job', 'worker_push_targets'], 'the worker gets its four');
 select is(pg_temp.callable('authenticated', 'private'), array['can_view', 'clock', 'has_role', 'is_open', 'may_read_internal', 'my_communities', 'photo_issue', 'photo_owner', 'shares_community'], 'row security uses only these helpers');
 select is((select array_agg(p.oid::regprocedure::text) from pg_proc p where p.pronamespace in ('public'::regnamespace, 'private'::regnamespace)
   and not exists (select 1 from pg_depend d where d.objid = p.oid and d.deptype = 'e')
@@ -34,7 +34,6 @@ select is((select array_agg(format('%s %s.%s', lower(g.privilege_type), g.table_
     'insert locations.community_id', 'insert locations.is_gate', 'insert locations.kind', 'insert locations.map_shape', 'insert locations.name', 'insert locations.parent_id', 'insert locations.sort_order',
     'update locations.is_gate', 'update locations.map_shape', 'update locations.name', 'update locations.sort_order',
     'update profiles.avatar_path', 'update profiles.full_name', 'update profiles.locale',
-    'insert push_subscriptions.auth', 'insert push_subscriptions.endpoint', 'insert push_subscriptions.p256dh', 'insert push_subscriptions.user_id',
     'update sla_policies.ack_minutes', 'update sla_policies.resolve_minutes'], 'and to these columns');
 
 -- The few direct writes still belong to the right people.
@@ -46,7 +45,6 @@ select is(tests.changed('update public.sla_policies set ack_minutes = 20'), 4::b
 select is(tests.changed('update public.communities set safe_contacts = ''[{"name": "Helpline"}]'''), 1::bigint, 'and their own outside contacts');
 select is(tests.try(format('update public.categories set is_active = false where id = %L', tests.category('g', 'conduct'))) like '%sensitive_stays_on%', true, 'but conduct cannot be turned off');
 select is(tests.changed('update public.profiles set full_name = ''Mine'''), 1::bigint, 'anyone renames only themself');
-select is(tests.try(format('insert into public.push_subscriptions (user_id, endpoint, p256dh, auth) values (%L, ''https://x.invalid'', ''k'', ''a'')', tests.id('resident'))) like '%row-level security%', true, 'and subscribes only their own phone');
 select tests.login('manager');
 select is(tests.changed('update public.sla_policies set ack_minutes = 1') + tests.changed('update public.categories set name = ''X''') + tests.changed('update public.locations set name = ''X''') + tests.changed('delete from public.locations'), 0::bigint, 'a manager changes none of the rules');
 select is(tests.try(format('insert into public.locations (community_id, kind, name) values (%L, ''block'', ''New'')', tests.id('g'))) like '%row-level security%', true, 'or the places');

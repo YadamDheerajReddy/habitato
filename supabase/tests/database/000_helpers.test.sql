@@ -136,7 +136,7 @@ begin
     tests.id('g') || '/' || tests.id('open') || '/bbbbbbbbbbbbbbbbbbbb.webp', 'image/webp', 1000, 800, 600);
   perform public.add_attachment(tests.id('secret'), 'report', tests.id('g') || '/' || tests.id('secret') || '/cccccccccccccccccccc.webp',
     tests.id('g') || '/' || tests.id('secret') || '/dddddddddddddddddddd.webp', 'image/webp', 1000, 800, 600);
-  insert into public.push_subscriptions (user_id, endpoint, p256dh, auth) values (tests.id('resident'), 'https://push.invalid/1', 'k', 'a');
+  perform public.save_push('https://web.push.apple.com/1', 'k', 'a');
   perform tests.login('neighbour'); perform public.toggle_support(tests.id('open'));
   perform tests.login('manager');
   perform public.assign_issue(tests.id('done'), tests.id('staff'));

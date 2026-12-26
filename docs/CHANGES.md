@@ -127,3 +127,7 @@ Security advisor after this phase: no errors. The count of functions is now 42, 
 
 Someone watching Home sees changes to private issues of others within 5 minutes, not at once: live messages go only to people who may open the issue.
 Verify finds a changed, swapped or missing entry in the middle of a history. Entries cut off at the very end pass Verify. They are found only by working out a night's fingerprint again and comparing it with the public copy, which no screen does yet.
+
+Reads that load a page are now tried again after a short failure. An unexpected database answer is logged as a code only. In two of the Phase 6 test runs one call to the database failed for a reason that was not logged then; two full runs since had none.
+
+Security check after Phase 6 (27 December 2026): the migration is on `habitato-dev` and the advisor reports no errors. 43 functions with their own checks are open to signed-in people, one more than before: `community_trends`. `ledger_roots` is open to the server only.
